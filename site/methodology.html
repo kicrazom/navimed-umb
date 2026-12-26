@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Methodology · NaviMed-UMB</title>
-<meta name="description" content="Two-phase experimental design, Tier-A statistical protocol (n=10), distribution-first presentation, and the structured embargo policy of the NaviMed-UMB benchmark suite.">
+<meta name="description" content="How NaviMed-UMB tests hardware limits and simultaneous requests, reports Tier-A measurements (n=10) and applies its embargo policy.">
 <link rel="canonical" href="https://kicrazom.github.io/navimed-umb/methodology.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="NaviMed-UMB">
 <meta property="og:title" content="Methodology · NaviMed-UMB">
-<meta property="og:description" content="Two-phase experimental design, Tier-A statistical protocol (n=10), distribution-first presentation, and the structured embargo policy of the NaviMed-UMB benchmark suite.">
+<meta property="og:description" content="How NaviMed-UMB tests hardware limits and simultaneous requests, reports Tier-A measurements (n=10) and applies its embargo policy.">
 <meta property="og:url" content="https://kicrazom.github.io/navimed-umb/methodology.html">
 <meta name="twitter:card" content="summary">
 <link rel="stylesheet" href="assets/style.css">
@@ -21,7 +21,7 @@
 <aside class="sidebar">
   <div>
     <a class="brand" href="index.html">NaviMed<span>-UMB</span></a>
-    <p class="tagline">Local clinical-AI inference on consumer AMD GPUs.</p>
+    <p class="tagline">Running clinical language models locally on consumer AMD GPUs.</p>
   </div>
 
   <nav class="side-nav" aria-label="Primary">
@@ -44,7 +44,7 @@
     <div class="links">
       <a href="https://doi.org/10.5281/zenodo.19851346">Zenodo DOI</a>
       <a href="https://github.com/kicrazom/navimed-umb">GitHub repository</a>
-      <a href="https://huggingface.co/mozarcik">HuggingFace · mozarcik</a>
+      <a href="https://huggingface.co/mozarcik">Hugging Face · mozarcik</a>
     </div>
   </div>
 </aside>
@@ -53,50 +53,50 @@
 <div class="wrap">
 
   <h1>Methodology</h1>
-  <p class="lead">A hardware-envelope and inference-benchmark protocol for consumer AMD RDNA 4 (gfx1201). The full document lives in the repository as <a href="https://github.com/kicrazom/navimed-umb/blob/main/METHODOLOGY.md"><code>METHODOLOGY.md</code></a>. This page summarises the part that is public.</p>
+  <p class="lead">This protocol tests which language models run on consumer AMD RDNA 4 graphics cards (gfx1201) and how they perform. The full protocol is in <a href="https://github.com/kicrazom/navimed-umb/blob/main/METHODOLOGY.md"><code>METHODOLOGY.md</code></a>. This page summarises the public methods.</p>
 
   <h2>Scope and goals</h2>
-  <p>The platform answers two questions. They are kept apart on purpose.</p>
+  <p>The benchmark separates hardware capacity from performance under increasing demand.</p>
   <ol>
-    <li><strong>Engineering envelope (public).</strong> Which configurations of <code>(model, quantization, max_model_len, gpu_memory_utilization, kv_cache_dtype, tensor_parallel_size)</code> load on this hardware. For each, what is the VRAM footprint, the KV-cache capacity, and the per-GPU thermal and power profile under load.</li>
-    <li><strong>Scaling sweep (embargoed until publication).</strong> At the best validated configurations, how throughput, latency, and power efficiency scale with concurrent request count <code>N</code>. Where the throughput knee sits. How these compare across quantizations, architectures, and backends.</li>
+    <li><strong>Hardware envelope (public).</strong> Which combinations of <code>(model, quantization, max_model_len, gpu_memory_utilization, kv_cache_dtype, tensor_parallel_size)</code> load successfully? Quantization reduces the precision of model weights. How much graphics memory (VRAM) do the weights occupy? How much remains for the key/value (KV) cache, where the model stores calculations for earlier tokens? How hot does each card get and how much power does it draw?</li>
+    <li><strong>Scaling sweep (embargoed until publication).</strong> The tests increase the number of simultaneous requests <code>N</code> for the best validated configurations. How do throughput (tokens generated per second), latency (time per request) and power efficiency change? Where does throughput begin to level off (the knee)? How do results vary with weight format, model architecture and inference software?</li>
   </ol>
 
   <h2>Two-phase experimental design</h2>
   <div class="cards">
     <div class="card">
       <h3>Phase 1 · Hardware envelope</h3>
-      <p>Determine what loads and what it costs. VRAM footprint, KV-cache capacity, max-concurrency, and per-GPU thermal and power profile per configuration. Public.</p>
+      <p>Load each configuration and record its VRAM use, KV cache capacity and estimated maximum number of simultaneous requests. Measure temperature and power on each GPU. Public.</p>
     </div>
     <div class="card">
       <h3>Phase 2 · Scaling sweep</h3>
-      <p>At the best validated configurations, sweep concurrent request count <code>N</code> over a standard grid. Characterise throughput, latency, and efficiency scaling. Numerical results embargoed.</p>
+      <p>Test the best validated configurations at a standard set of request counts <code>N</code>. Record throughput, latency and efficiency at each setting. For each sample during generation, add the power readings from the discrete GPUs. Use those sums to calculate mean and peak power, excluding integrated graphics. Numerical results embargoed.</p>
     </div>
   </div>
 
   <h2>Statistical protocol, Tier A, n = 10</h2>
-  <p>From the Run-3 / v0.5 series onward, each <code>(quant, TP, N)</code> cell runs <strong>REPS = 10</strong> times. Each rep is a fresh vLLM process with a full model load and a cooldown between runs. Results are reported as descriptive statistics over the 10 reps, never a single observation.</p>
+  <p>From the Run-3 / v0.5 series onward, each combination <code>(quant, TP, N)</code> runs <strong>REPS = 10</strong> times. A combination, or cell, specifies the weight format, tensor parallelism and request count. Tensor parallelism (TP) splits work within each model layer across GPUs. Each run starts a fresh vLLM process and loads the full model. The system cools between runs. Descriptive statistics summarise the 10 repetitions.</p>
   <ul>
-    <li><strong>Central tendency: median.</strong> The throughput and latency distributions are skewed by cold-cache, thermal, and preemption outliers. The arithmetic mean would mislead.</li>
-    <li><strong>Dispersion and tails: p95, p99, min, max</strong> (IQR where useful). The deployment-relevant figure is the p99 of per-request latency, not the mean.</li>
-    <li><code>n_runs</code> per cell is recorded explicitly. A cell with fewer than 10 valid reps is aggregated over what completed and flagged.</li>
+    <li><strong>Typical value (median).</strong> Cold caches, temperature changes and interruptions to request processing can skew throughput and latency. These extremes can distort the arithmetic mean.</li>
+    <li><strong>Spread and extremes (p95, p99, min, max).</strong> Where useful, the interquartile range (IQR) describes the spread of the middle observations. For deployment, the p99 of request latency captures long waits that the mean can hide.</li>
+    <li><code>n_runs</code> records the number of valid runs for each cell. Cells with fewer than 10 valid runs are flagged and summarised using the completed runs.</li>
   </ul>
-  <p>When the text calls a <em>difference</em> between configurations meaningful, the family-wise error rate across the N-ladder is controlled with <strong>Holm–Bonferroni</strong><sup class="cite"><a href="#ref-1">1</a></sup>. Without that test, a comparison stays descriptive and claims no significance.</p>
+  <p>To test for a meaningful <em>difference</em>, the analysis groups all request counts, including the single-request measurement, into one family per comparison. <strong>Holm–Bonferroni</strong><sup class="cite"><a href="#ref-1">1</a></sup> controls the risk of false positives across that family. Without that test, comparisons are descriptive and make no claim of statistical significance.</p>
 
   <h2>Statistical analysis and presentation</h2>
-  <p>Tier-A cells are summarised and plotted as distributions, not point estimates. This follows current small-sample reporting guidance: Weissgerber et&nbsp;al. 2015, <em>PLoS Biology</em> ("show the data")<sup class="cite"><a href="#ref-2">2</a></sup>, the Tukey box convention<sup class="cite"><a href="#ref-3">3</a></sup>, and the SAMPL guidelines<sup class="cite"><a href="#ref-4">4</a></sup>.</p>
+  <p>Tier-A summaries and plots show how the measurements vary across runs. This follows current small-sample reporting guidance: Weissgerber et&nbsp;al. 2015, <em>PLoS Biology</em> ("show the data")<sup class="cite"><a href="#ref-2">2</a></sup>, the Tukey box convention<sup class="cite"><a href="#ref-3">3</a></sup>, and the SAMPL guidelines<sup class="cite"><a href="#ref-4">4</a></sup>.</p>
   <ul>
-    <li><strong>Central tendency and dispersion.</strong> Each cell is reported as median plus interquartile range (IQR, Q1–Q3) with min/max, and p95/p99 for per-request latency. Arithmetic mean ± SD is not the primary summary. The distributions are right-skewed and small-n.</li>
-    <li><strong>Default plot: scaling line and band.</strong> Median of the metric vs <code>N</code> (log-x), connected per TP, with a shaded min–max band over the 10 reps. Run-to-run variance is usually very small (CV ≈ 1 %). A box-and-whisker would collapse below marker size. A box-and-whisker plot (box = IQR, whiskers = 1.5 × IQR) is kept for cells with larger spread. There the distribution shape matters.</li>
+    <li><strong>Typical value and spread.</strong> Each cell has a median, interquartile range (IQR, Q1–Q3) and minimum and maximum. The summaries also give p95/p99 for request latency. The samples are small and right-skewed, so the arithmetic mean ± SD is secondary.</li>
+    <li><strong>Default plot and confidence band.</strong> Each line connects medians for a given TP setting. The horizontal axis shows <code>N</code> on a logarithmic scale. The shaded band estimates uncertainty in each median by repeatedly resampling the 10 runs (percentile bootstrap). Tables report the minimum and maximum separately. Run-to-run variation is usually small (coefficient of variation, CV ≈ 1 %). A box plot would often be smaller than the marker. For larger spreads, box plots show the distribution (box = IQR, whiskers = 1.5 × IQR).</li>
     <li><strong>Comparisons and inference.</strong> Where a difference is asserted as more than descriptive, distributions are compared with a non-parametric test (Mann–Whitney U / Wilcoxon)<sup class="cite"><a href="#ref-5">5</a>,<a href="#ref-6">6</a></sup>. The family-wise error rate is controlled with Holm–Bonferroni<sup class="cite"><a href="#ref-1">1</a></sup>. An effect size (median ratio or Hodges–Lehmann shift)<sup class="cite"><a href="#ref-7">7</a></sup> is reported alongside any p-value.</li>
-    <li><strong>Reproducibility.</strong> matplotlib (Agg backend), Python <code>statistics</code> / numpy. Every figure regenerates deterministically from the locally-held raw CSV.</li>
+    <li><strong>Reproducibility.</strong> The plotting scripts use matplotlib (Agg backend), Python <code>statistics</code> and numpy. They regenerate each figure deterministically from the locally stored raw CSV.</li>
   </ul>
   <div class="callout embargo">
     <p>These conventions are public. The per-model numerical values and the rendered figures (scaling-band and box-whisker plots) are embargoed pending peer-reviewed publication. They are not reproduced anywhere on this site.</p>
   </div>
 
   <h2>What the benchmark does not measure</h2>
-  <p>The benchmark measures throughput, latency, thermal envelope, and power efficiency under concurrent load. It does not measure model quality or clinical accuracy. The claims stop at the hardware.</p>
+  <p>The benchmark measures throughput, latency, temperatures and power efficiency under concurrent load. Its conclusions apply to the hardware and software tested. It does not measure model quality or clinical accuracy.</p>
 
   <h2>Embargo policy</h2>
   <p>The platform separates engineering content from research content. Engineering is public and released immediately. Research is held until paper acceptance.</p>

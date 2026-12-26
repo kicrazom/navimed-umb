@@ -1,8 +1,9 @@
 # 2026-05-02 — TP=2 sanity test
 
-Pre-flight check before Bielik 11B benchmark sessions. Verifies that
-the stack used for the v0.2.0 Phase 2 sweep still produces a working
-tensor-parallel-2 deployment.
+This check helps researchers verify the setup before running Bielik 11B benchmarks.
+Start by comparing your software versions with the list below. The test checks
+whether the v0.2.0 Phase 2 setup still supports tensor-parallel-2 deployment,
+where both graphics cards share the work within each model layer.
 
 ## Stack
 
@@ -22,17 +23,16 @@ VLLM_ROCM_USE_AITER=0, HIP_LAUNCH_BLOCKING=1.
 
 ## Result
 
-Server READY in 35 seconds. /v1/chat/completions returns valid
-response. Clean shutdown of both workers. Status: WORKING.
+The server reached READY in 35 seconds. The /v1/chat/completions endpoint returned
+a valid response, and both workers shut down cleanly. Status: WORKING.
 
 ## Upstream context
 
-vLLM issue #40980 (filed 2026-04-27) reports TP=2 deadlock on dual
-R9700 with vLLM 0.19.1 / 0.19.2rc1 and PyTorch 2.11.0 built from
-source. The configuration here (vLLM 0.19.0 bundled wheel + bundled
-PyTorch 2.10.0) does not reproduce the deadlock. No investigation of
-the functional difference is included here — this is an empirical
-working-snapshot record only.
+vLLM issue #40980 (filed 2026-04-27) reports a TP=2 deadlock, where processing
+stalls on dual R9700 cards with vLLM 0.19.1 / 0.19.2rc1 and PyTorch 2.11.0
+built from source. This test used the vLLM 0.19.0 bundled wheel and bundled
+PyTorch 2.10.0. It did not reproduce the deadlock. This record documents
+a working configuration only. It does not investigate why the setups differ.
 
 ## Reproducibility note
 
@@ -41,4 +41,4 @@ vLLM without a deliberate retest.
 
 ## Files
 
-- 2026-05-02-tp2-qwen25-7b.log — full server log
+- 2026-05-02-tp2-qwen25-7b.log (full server log)

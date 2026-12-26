@@ -1,23 +1,28 @@
 # Clinical-EN SmPC AWQ/GPTQ Calibration Corpus
 
-English-language mirror of the [`clinical-pl/`](../clinical-pl/README.md) calibration
-corpus. 412 text chunks (~150 words / ~512-token budget) of dense clinical **English**
-— pulmonology and thoracic oncology — extracted from the **English** Summary of Product
-Characteristics (SmPC / Annex I of EMA Product Information) for the **same medicines**
-as the Polish corpus.
+This English counterpart to the [`clinical-pl/`](../clinical-pl/README.md) corpus
+is for researchers who calibrate quantization and evaluate its effects on
+English or multilingual clinical language models. Start with the corpus file below. Each record links a passage
+to its source.
 
-Intended as a calibration / quantization-evaluation corpus for AWQ / AutoAWQ / GPTQ
-quantization of English (or multilingual) clinical LLMs, and as the English counterpart
-for cross-lingual calibration experiments alongside the `mozarcik/Llama-PLLuM-70B-*-awq`
-series.
+The 412 passages (~150 words / ~512-token budget) cover pulmonology and thoracic
+oncology. Tokens are the units of text processed by a model. The passages come
+from the **English** Summary of Product Characteristics (SmPC / Annex I of EMA
+Product Information) for the **same medicines** as the Polish corpus.
 
-> **PL summary / streszczenie.** Angielski odpowiednik korpusu `clinical-pl/`. Te same
-> leki (81 INN, 9 programów lekowych NFZ — patrz `clinical-pl/drug-catalog-EN.md`), ale
-> tekst pochodzi z **angielskiej** ChPL (Annex I) z tych samych dokumentów EPAR EMA.
-> 412 fragmentów, identyczny schemat per-chunk z `language: "en"`. Pipeline:
-> `fetch_pi.py` (pobranie angielskich PDF-ów PI) → `extract_corpus.py` (ekstrakcja
-> Annex I → chunking ~150 słów → `corpus.jsonl`). Każdy fragment to **dosłowny** tekst
-> z realnego pobranego dokumentu EMA (zweryfikowane 412/412, 0 fabrykacji).
+AWQ / AutoAWQ / GPTQ use calibration text when reducing the precision of model
+weights (quantization). The corpus also supports cross-language calibration
+experiments alongside the `mozarcik/Llama-PLLuM-70B-*-awq` series.
+
+> **PL summary / streszczenie.** To angielski odpowiednik korpusu `clinical-pl/`.
+> Oba korpusy obejmują te same leki z katalogu (81 INN, 9 programów lekowych NFZ,
+> zob. `clinical-pl/drug-catalog-EN.md`). Tekst pochodzi z **angielskiej** ChPL
+> (Annex I) w tych samych dokumentach EPAR EMA. Każdy z 412 fragmentów ma taki
+> sam zestaw pól jak w polskim korpusie, z wartością `language: "en"`.
+> Skrypt `fetch_pi.py` pobiera angielskie pliki PDF z informacją o produkcie.
+> Skrypt `extract_corpus.py` wyodrębnia Annex I, dzieli tekst na fragmenty po
+> ~150 słów i zapisuje je w `corpus.jsonl`. Weryfikacja potwierdziła **dosłowną**
+> zgodność z pobranymi dokumentami EMA (412/412, 0 zmyślonych fragmentów).
 
 ## Files
 
@@ -31,9 +36,8 @@ series.
 | `RUNBOOK.md` | Exact commands + URL list to rebuild / refresh the corpus from scratch |
 | `epar_raw/` | Source English PI PDFs — **not tracked** (third-party EMA content; see LICENSE) |
 
-The drug list itself is shared with the Polish corpus — see
-`../clinical-pl/drug-catalog-EN.md` and `-PL.md` (81 INN, 9 NFZ drug programmes). No
-separate drug catalog is duplicated here.
+Both corpora use the same drug catalog. See `../clinical-pl/drug-catalog-EN.md`
+and `-PL.md` (81 international nonproprietary names, or INN, across 9 NFZ drug programmes).
 
 ## Per-chunk schema
 
@@ -56,8 +60,8 @@ Identical to `clinical-pl/`, with `language: "en"`:
 
 ## How this differs from the Polish pipeline
 
-The EN pipeline is **structurally identical** to `clinical-pl/extract_corpus.py`; only
-language-bound tokens and the fetch step differ:
+The English workflow follows `clinical-pl/extract_corpus.py`. Only the download
+step and language-specific settings differ.
 
 1. **Source documents.** EMA publishes one EPAR per centrally-authorised medicine with
    Product Information in every EU language. The PL corpus used the **Polish** PI; this
@@ -73,28 +77,32 @@ language-bound tokens and the fetch step differ:
    - Running-header drop-line `CHARAKTERYSTYKA PRODUKTU LECZNICZEGO` → `SUMMARY OF PRODUCT CHARACTERISTICS`
    - Pharmaceutical-form strip keywords → English (`tablets`, `capsule`, `solution`, …)
    - `language: "en"`, `chunk_id` suffix `_en_` instead of `_pl_`
-4. **Unchanged for material equivalence.** Annex I restriction, dropping section 6+
-   boilerplate, the ~150-word sentence-boundary chunker (hard cap 255, min 80), the
-   per-drug proportional + stratified-by-section sampling, and the `SECTION_WEIGHT`
-   bias toward clinical-efficacy/pharmacology are byte-for-byte the PL logic.
+4. **Shared extraction rules.** Both versions keep only Annex I and drop
+   boilerplate from section 6+ onwards. They split text at sentence boundaries
+   into ~150-word passages (hard cap 255, min 80). Both sample proportionally
+   by medicine and separately by section. The `SECTION_WEIGHT` setting gives
+   clinical efficacy and pharmacology more weight. This logic is byte-for-byte
+   identical to the Polish version.
 
-Result shape closely matches the PL corpus: 412 vs 418 chunks; words/chunk
-min 80 / median 161 / max 255 (PL: median 161); all 61 medicines covered; the
-4.2 / 4.8 / 5.1 / 4.1 / 4.6 sections dominate in both.
+The English and Polish corpora contain 412 and 418 passages respectively.
+English passages range from a minimum of 80 words to a median of 161 and a
+maximum of 255 (PL median 161). Both cover all 61 medicines. The most common
+sections in both are 4.2 / 4.8 / 5.1 / 4.1 / 4.6.
 
 ## Provenance & anti-hallucination
 
-- **Every chunk's `text` is verbatim** extracted from a real fetched EMA English PI PDF
-  in `epar_raw/`. Verified programmatically: all **412/412** chunks are a contiguous span
-  of their source document after the extractor's own line-cleaning (page numbers and
-  running headers removed). Zero fabricated or paraphrased text.
-- **Every `source_url` was actually fetched** — see `fetch_log.json` (URL, byte count,
-  sha256 per medicine). 61/61 medicines fetched, 0 skipped.
-- **Every `brand_name` matches the real document** and the PL corpus (0 brand mismatches
-  flagged by the head-vs-manifest cross-check).
-- **No patient data / no PHI** — SmPC documents describe drug products (efficacy, dosing,
-  adverse reactions, pharmacokinetics, aggregate trial data), not individuals. Verified by
-  automated pattern scan (0 hits).
+- **Each passage's `text` comes directly from an EMA English PI PDF** in
+  `epar_raw/`. An automated check matched **412/412** passages to continuous
+  spans of source text after the extractor removed page numbers and running
+  headers. No text was fabricated or paraphrased.
+- **Every `source_url` was fetched.** The file `fetch_log.json` records each
+  medicine's URL, byte count and sha256. Downloads covered 61/61 medicines, 0 skipped.
+- **Every `brand_name` matches the source document and the PL corpus.** The
+  check against the manifest found 0 brand mismatches.
+- **No patient data / no protected health information (PHI).** SmPC documents
+  describe medicines, including efficacy, dosing, adverse reactions,
+  pharmacokinetics and aggregate trial data. They do not describe individuals.
+  An automated pattern scan found 0 hits.
 
 ## Rebuild / refresh
 
@@ -104,8 +112,8 @@ reproducible and auditable.
 
 ## License and source attribution
 
-Same terms as `clinical-pl/` — governed by `calibration/LICENSE`, **not** the
-repository root licenses.
+The same terms apply as for `clinical-pl/`. The corpus is governed by
+`calibration/LICENSE`. The repository root licenses do **not** apply.
 
 ### Source text
 

@@ -1,7 +1,9 @@
 # Engine grid: vLLM vs SGLang vs llama.cpp on 2× R9700
 
-Scripts behind the talk "LLM-y bez CUDA" (PyStok #86, 2026-12-16). One client
-(`vllm bench serve`) measures all three engines through their OpenAI-compatible API.
+These scripts let readers repeat the engine tests from "LLM-y bez CUDA"
+(PyStok #86, 2026-12-16). Start with the command for your engine and card count.
+The same client (`vllm bench serve`) sends requests to all three engines through
+their OpenAI-compatible API.
 
 ```bash
 # one cell: engine, HF model directory, number of cards
@@ -14,12 +16,14 @@ HIP_VISIBLE_DEVICES=0,1 SPLIT_MODE=layer GGUF=~/models/gguf/qwen3-8b-f16.gguf \
 python3 benchmarks/scripts/pystok/pystok_median.py > table.md
 ```
 
-Workload: 512 random input tokens, 128 output tokens, seed 0, concurrency 1, 4 and 8,
-8 × concurrency requests. Run every cell at least three times, on idle cards.
+Each request uses 512 random input tokens and 128 output tokens with seed 0.
+Tokens are the units of text a model processes. Concurrency is the number of
+simultaneous requests. Test 1, 4 and 8, sending 8 × concurrency requests in total
+at each setting. Run each configuration at least three times on idle cards.
 
-Override with environment variables: `VENV` (vLLM venv `bin`), `LLAMA` (llama.cpp
-checkout with a HIP build), `SGL_IMAGE` (SGLang container built for RDNA 4), `PORT`,
-`GPU_MEM`, `OUT` (result directory).
+To change the defaults, set `VENV` (vLLM virtual environment's `bin` directory),
+`LLAMA` (llama.cpp checkout with a HIP build), `SGL_IMAGE` (SGLang container
+built for RDNA 4), `PORT`, `GPU_MEM` or `OUT` (results directory).
 
 Results land in `benchmarks/results/pystok/`, which is gitignored. Result files are
 embargoed until publication of the accompanying paper (`METHODOLOGY.md` §11).

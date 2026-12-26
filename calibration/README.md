@@ -1,12 +1,16 @@
 # Clinical-PL SmPC AWQ Calibration Corpus
 
-Calibration corpus for AWQ / AutoAWQ quantization of the **Llama-PLLuM-70B** model
-family. 418 text chunks (~512 tokens) of dense clinical Polish — pulmonology and
-thoracic oncology — extracted from Summary of Product Characteristics (SmPC /
-*Charakterystyka Produktu Leczniczego*) documents.
+This collection of Polish clinical text is for researchers quantizing the
+**Llama-PLLuM-70B** family with AWQ / AutoAWQ. AWQ uses model activations
+on sample text to guide how it reduces the precision of model weights.
+Start with the corpus in the file list and use the schema below to trace
+each passage to its source.
 
-Used to calibrate the `mozarcik/Llama-PLLuM-70B-*-awq` model series (produced on the
-AMD Developer Cloud, Instinct MI300X).
+The 418 passages (~512 tokens each) cover pulmonology and thoracic oncology.
+Tokens are the units of text processed by a model. The passages come from
+Summary of Product Characteristics (SmPC / *Charakterystyka Produktu Leczniczego*)
+documents. The corpus was used to calibrate the `mozarcik/Llama-PLLuM-70B-*-awq`
+series on the AMD Developer Cloud (Instinct MI300X).
 
 ## Files
 
@@ -34,8 +38,9 @@ AMD Developer Cloud, Instinct MI300X).
 }
 ```
 
-**No patient data / no PHI** — SmPC documents describe drug products (efficacy, dosing,
-adverse reactions, pharmacokinetics, aggregate trial data), not individuals. Verified by
+**No patient data / no protected health information (PHI).** SmPC documents
+describe medicines, including efficacy, dosing, adverse reactions, pharmacokinetics
+and aggregate trial data. They do not describe individuals. Checks included an
 automated pattern scan and manual sampling.
 
 ## License and source attribution

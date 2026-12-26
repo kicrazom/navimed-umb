@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Results · NaviMed-UMB</title>
-<meta name="description" content="The public engineering envelope: weight footprint, KV-cache budget, and max-concurrency for the released AWQ variants, plus the gfx1201 findings behind them.">
+<meta name="description" content="Which models load on gfx1201, how much memory their weights and KV cache use, and how many simultaneous requests the released AWQ models can accommodate.">
 <link rel="canonical" href="https://kicrazom.github.io/navimed-umb/results.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="NaviMed-UMB">
 <meta property="og:title" content="Results · NaviMed-UMB">
-<meta property="og:description" content="The public engineering envelope: weight footprint, KV-cache budget, and max-concurrency for the released AWQ variants, plus the gfx1201 findings behind them.">
+<meta property="og:description" content="Which models load on gfx1201, how much memory their weights and KV cache use, and how many simultaneous requests the released AWQ models can accommodate.">
 <meta property="og:url" content="https://kicrazom.github.io/navimed-umb/results.html">
 <meta name="twitter:card" content="summary">
 <link rel="stylesheet" href="assets/style.css">
@@ -21,7 +21,7 @@
 <aside class="sidebar">
   <div>
     <a class="brand" href="index.html">NaviMed<span>-UMB</span></a>
-    <p class="tagline">Local clinical-AI inference on consumer AMD GPUs.</p>
+    <p class="tagline">Running clinical language models locally on consumer AMD GPUs.</p>
   </div>
 
   <nav class="side-nav" aria-label="Primary">
@@ -44,7 +44,7 @@
     <div class="links">
       <a href="https://doi.org/10.5281/zenodo.19851346">Zenodo DOI</a>
       <a href="https://github.com/kicrazom/navimed-umb">GitHub repository</a>
-      <a href="https://huggingface.co/mozarcik">HuggingFace · mozarcik</a>
+      <a href="https://huggingface.co/mozarcik">Hugging Face · mozarcik</a>
     </div>
   </div>
 </aside>
@@ -53,18 +53,18 @@
 <div class="wrap">
 
   <h1>Results</h1>
-  <p class="lead">This page shows the engineering envelope. Which models load, what they weigh, how much KV cache is left, and how many requests fit. These figures are already on the Zenodo record and the model cards.</p>
+  <p class="lead">The hardware envelope describes which models load, how much memory their weights occupy and how many simultaneous requests fit. The key/value (KV) cache stores calculations for earlier tokens, the units of text a model processes. The figures come from the public Zenodo record and model cards.</p>
 
   <div class="callout embargo">
     <p><strong>Performance numbers are held back.</strong> Throughput, latency, energy per token, and cross-model comparisons stay private until the papers are published. The plots that show them are not embedded here. What follows is load behaviour and capacity. That part is public.</p>
   </div>
 
-  <h2>Engineering envelope</h2>
-  <p>Measured with vLLM <code>0.19.0+rocm721</code> and <code>enforce_eager</code>. The single-card variants run at TP=1 and <code>max_seq_len 2048</code>. The 70B family runs at TP=2 and <code>max_seq_len 8192</code>, so its context, weight, and concurrency sit on a different basis. See the note below the table. Max-concurrency is the capacity multiple vLLM reports at load time. It is a load figure, not a throughput measurement.</p>
+  <h2>How to read the hardware envelope</h2>
+  <p>The measurements used vLLM <code>0.19.0+rocm721</code> with <code>enforce_eager</code>. The Quant column identifies the weight format. AWQ uses model activations to guide weight quantization, which reduces storage precision. Tensor parallelism (TP) splits each model layer across GPUs. The single-card releases use TP=1 and <code>max_seq_len 2048</code>. The 70B family uses TP=2 and <code>max_seq_len 8192</code>. Ctx is the context length in tokens. Max conc. is vLLM's estimate at load time of how many requests of that length fit in memory. It does not measure throughput, the rate of token generation.</p>
 
   <div class="results-wide">
   <div class="results-controls">
-    <label for="q">Filter</label>
+    <label for="q">Filter by model</label>
     <input type="search" id="q" placeholder="search model…" aria-label="Search model">
     <select id="fQuant" aria-label="Quantization filter"><option value="">Quant: any</option></select>
     <select id="fFamily" aria-label="Family filter"><option value="">Family: any</option></select>
@@ -95,21 +95,21 @@
   </table>
   </div>
   <p class="results-note">
-    The three columns tagged <strong>embargo</strong> hold back throughput, latency, and energy per token until the papers are published. They fill in by a data swap. The layout stays the same.
-    The single-card rows are measured at <code>max_seq_len 2048</code>. The 70B row is from its model card at TP=2 and <code>max_seq_len 8192</code>. Its weight is the total across two cards. Its KV budget is reported in tokens there, so the GiB column shows <span class="na">n/a</span>. Its max-concurrency is not directly comparable to the 2048 rows. Bielik-11B is still running its sweep.
+    The three columns tagged <strong>embargo</strong> hold back throughput, latency, and energy per token until the papers are published. The layout can stay the same when the data becomes available.
+    The single-card releases use <code>max_seq_len 2048</code>. The 70B model card describes TP=2 and <code>max_seq_len 8192</code>. Weight is the total across both cards. The card reports KV capacity in tokens. The GiB column measures memory and shows <span class="na">n/a</span> where that figure is unavailable. Do not compare maximum concurrency directly with the 2048 rows. Bielik-11B is still running its sweep.
   </p>
   </div><!-- /.results-wide -->
 
-  <p>Both single-card variants run on one consumer card. That leaves the second R9700 free for a parallel sweep or training. The 70B family needs both cards (TP=2). Full per-variant figures are on each model card.</p>
+  <p>Each single-card release leaves the second R9700 free for another benchmark or training. The 70B family requires both cards (TP=2). Each model card gives the figures for that variant.</p>
 
-  <h2>Gate 1 sanity</h2>
-  <p>Each single-card variant passed 5/5 on a Polish-clinical prompt grid. The grid has one factual prompt and four clinical ones: definitional, syndrome, instructional, procedural. Prompts go through <code>/v1/completions</code> with the chat template bypassed. This checks that the model runs and stays coherent. It does not score quality. Raw outputs sit under <code>environment/sanity-tests/</code> in the repo.</p>
+  <h2>Gate 1 checks for basic operation</h2>
+  <p>Each single-card release passed 5/5 checks using Polish prompts. The set includes one factual prompt and four clinical prompts covering a definition, a syndrome, instructions and a procedure. The script sends them directly to <code>/v1/completions</code> to bypass the chat template. This checks that the model runs and produces coherent text. It does not score answer quality. The raw responses are in <code>environment/sanity-tests/</code> in the repository.</p>
 
   <h2>What we found</h2>
-  <p>The gfx1201 engineering findings behind these figures (<code>enforce_eager</code> being mandatory, AWQ running slower than BF16 here, and the sanity chat-template bypass) are written up on the <a href="conclusions.html">Conclusions</a> page. No performance numbers; those stay embargoed.</p>
+  <p>The gfx1201 tests required <code>enforce_eager</code>. On this setup, AWQ ran more slowly than the BF16 floating-point format. The <a href="conclusions.html">Conclusions</a> page explains these findings and why the checks bypass the chat template. No performance numbers; those stay embargoed.</p>
 
   <h2>Why no plots</h2>
-  <p>The scaling plots put concrete per-N values on their axes. That makes them paper-bound, so they wait for acceptance. Anything not shown above as public is held back too. The <a href="methodology.html">method</a> page covers the plot design.</p>
+  <p>The scaling plots put concrete per-N values on their axes. That makes them paper-bound, so they wait for acceptance. Anything not shown above as public is held back too. The <a href="methodology.html">Methodology</a> page explains the plot design.</p>
 
 </div>
 

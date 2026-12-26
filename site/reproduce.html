@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Reproduce · NaviMed-UMB</title>
-<meta name="description" content="Reproducibility floor for NaviMed-UMB: pinned ROCm 7.2.0 / vLLM 0.19.0+rocm721 stack and the mandatory gfx1201 environment variables and model-construction flags.">
+<meta name="description" content="To repeat the NaviMed-UMB tests, match ROCm 7.2.0 and vLLM 0.19.0+rocm721. Check the required gfx1201 environment variables and model settings.">
 <link rel="canonical" href="https://kicrazom.github.io/navimed-umb/reproduce.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="NaviMed-UMB">
 <meta property="og:title" content="Reproduce · NaviMed-UMB">
-<meta property="og:description" content="Reproducibility floor for NaviMed-UMB: pinned ROCm 7.2.0 / vLLM 0.19.0+rocm721 stack and the mandatory gfx1201 environment variables and model-construction flags.">
+<meta property="og:description" content="To repeat the NaviMed-UMB tests, match ROCm 7.2.0 and vLLM 0.19.0+rocm721. Check the required gfx1201 environment variables and model settings.">
 <meta property="og:url" content="https://kicrazom.github.io/navimed-umb/reproduce.html">
 <meta name="twitter:card" content="summary">
 <link rel="stylesheet" href="assets/style.css">
@@ -21,7 +21,7 @@
 <aside class="sidebar">
   <div>
     <a class="brand" href="index.html">NaviMed<span>-UMB</span></a>
-    <p class="tagline">Local clinical-AI inference on consumer AMD GPUs.</p>
+    <p class="tagline">Running clinical language models locally on consumer AMD GPUs.</p>
   </div>
 
   <nav class="side-nav" aria-label="Primary">
@@ -44,7 +44,7 @@
     <div class="links">
       <a href="https://doi.org/10.5281/zenodo.19851346">Zenodo DOI</a>
       <a href="https://github.com/kicrazom/navimed-umb">GitHub repository</a>
-      <a href="https://huggingface.co/mozarcik">HuggingFace · mozarcik</a>
+      <a href="https://huggingface.co/mozarcik">Hugging Face · mozarcik</a>
     </div>
   </div>
 </aside>
@@ -53,11 +53,11 @@
 <div class="wrap">
 
   <h1>Reproduce</h1>
-  <p class="lead">To reproduce a run, match the full software stack. A different stack is a different experiment. The values below are the minimum spec. The repository holds the exact dated manifests.</p>
+  <p class="lead">To reproduce a run, match its software versions and settings. Changing the software changes the experiment. The table gives the minimum details to check. The repository contains dated records of the exact setup. Quantization reduces weight precision. AWQ uses model activations to guide this process.</p>
 
-  <p>The machine these runs were measured on, with its bill of materials, PCIe topology and power infrastructure, is documented on the <a href="hardware.html">Hardware</a> page.</p>
+  <p>See <a href="hardware.html">Hardware</a> for the workstation parts, the PCIe links between the processor and graphics cards, and the power connections.</p>
 
-  <h2>Pinned stack</h2>
+  <h2>Required software versions</h2>
   <div class="table-scroll">
   <table>
     <thead><tr><th>Component</th><th>Pinned value</th></tr></thead>
@@ -68,10 +68,10 @@
     </tbody>
   </table>
   </div>
-  <p>Every benchmark JSON record captures the full version set (<code>rocm_version</code>, <code>vllm_version</code>, <code>torch_version</code>, <code>torch_hip_version</code>) plus the complete env-var dictionary. Dated software and system manifests (pip freeze, ROCm, kernel) live under <a href="https://github.com/kicrazom/navimed-umb/tree/main/environment"><code>environment/</code></a> in the repository.</p>
+  <p>Each benchmark JSON record lists the software versions (<code>rocm_version</code>, <code>vllm_version</code>, <code>torch_version</code>, <code>torch_hip_version</code>) and all environment variables. The dated records in the repository include pip freeze, ROCm and kernel details. See <a href="https://github.com/kicrazom/navimed-umb/tree/main/environment"><code>environment/</code></a>.</p>
 
   <h2>Mandatory gfx1201 environment variables</h2>
-  <p>These variables are required on this platform. They are public engineering content.</p>
+  <p>Set these variables on this platform. The device filter excludes the integrated graphics processor (iGPU). These settings are public.</p>
   <pre><code>unset PYTORCH_ALLOC_CONF
 export VLLM_ROCM_USE_AITER=0
 export AMD_SERIALIZE_KERNEL=1            # NOT 3, rejected by current PyTorch
@@ -79,32 +79,32 @@ export HIP_LAUNCH_BLOCKING=1
 export ROCR_VISIBLE_DEVICES=0,1          # exclude the iGPU (RAPHAEL)</code></pre>
 
   <h2>Kernel parameters</h2>
-  <p>The campaign ran on a stock kernel command line. No IOMMU tuning, no CPU isolation, no hugepage reservation:</p>
+  <p>The campaign used the default kernel command line without IOMMU tuning, CPU isolation or reserved hugepages.</p>
   <pre><code>GRUB_CMDLINE_LINUX_DEFAULT='quiet splash'
 GRUB_CMDLINE_LINUX=""
 
 # effective: BOOT_IMAGE=... root=UUID=... ro quiet splash vt.handoff=7</code></pre>
-  <p>Two consequences worth stating. The IOMMU ran in its default translating mode, <strong>not</strong> <code>iommu=pt</code> — passthrough changes host-to-device DMA and is a precondition for GPU peer-to-peer transfer at tensor-parallel degree above one, so any cross-platform comparison must match on it. And no CPU cores were isolated, so the measured throughput includes ordinary host scheduling.</p>
-  <p>These parameters were constant for the whole campaign: <code>/etc/default/grub</code> was last modified 2026-02-28, before the first run on 2026-04-17 — established the same way as firmware state, from file provenance rather than assumption. From this release onward the effective command line is captured per run as <code>kernel_cmdline</code> in every benchmark record, with <code>root=UUID=</code> and <code>BOOT_IMAGE=</code> redacted as machine identifiers that carry no reproduction value.</p>
+  <p>The IOMMU translates memory addresses for devices. It ran in its default translation mode. The tests did <strong>not</strong> use <code>iommu=pt</code>. This passthrough setting changes direct memory access between the host and devices. On this platform it is required for direct transfers between GPUs when tensor parallelism splits each layer across more than one card. Match the IOMMU mode when comparing systems. No CPU cores were isolated, so throughput (tokens generated per second) includes the effects of normal operating system scheduling.</p>
+  <p>The kernel parameters stayed constant throughout the campaign. As with firmware, the evidence comes from file history. The last change to <code>/etc/default/grub</code> was on 2026-02-28, before the first run on 2026-04-17. From this release onward, the runner records the effective command line as <code>kernel_cmdline</code> for each run. It redacts <code>root=UUID=</code> and <code>BOOT_IMAGE=</code> because these identify the machine and do not affect reproduction.</p>
 
-  <h2>Mandatory model-construction flag</h2>
-  <p>For every model with hybrid attention, <code>enforce_eager=True</code> is mandatory. The default CUDA-graph capture crashes with <code>HSA_STATUS_ERROR_INVALID_PACKET_FORMAT</code> on gfx1201. This is a runtime constraint, not a model defect.</p>
+  <h2>Required setting when loading a model</h2>
+  <p>For every model with hybrid attention, set <code>enforce_eager=True</code>. This disables the default CUDA graph capture, which crashes with <code>HSA_STATUS_ERROR_INVALID_PACKET_FORMAT</code> on gfx1201. The error comes from the runtime and does not indicate a model defect.</p>
 
   <h2>Serving a released model</h2>
-  <p>The released AWQ checkpoints ship vLLM usage snippets for two platforms on their HuggingFace cards: AMD ROCm validated, NVIDIA portable via the <code>awq_marlin</code> kernel. On this platform, a single-card variant is served roughly as below. The model card gives the exact per-variant invocation.</p>
+  <p>The Hugging Face model cards include vLLM examples for two platforms. The examples were validated on AMD ROCm and are portable to NVIDIA via the <code>awq_marlin</code> kernel. The command below illustrates single-card use on this platform. Check the model card for the exact command for your variant.</p>
   <pre><code># after exporting the gfx1201 env-var floor above
 vllm serve mozarcik/Llama-PLLuM-8B-chat-2512-awq \
   --tensor-parallel-size 1 \
   --max-model-len 2048 \
   --enforce-eager</code></pre>
-  <p class="muted">Sanity checks go to the <code>/v1/completions</code> endpoint with the chat template bypassed. See <a href="results.html">Results</a> for why.</p>
+  <p class="muted">Basic checks send prompts directly to <code>/v1/completions</code> to bypass the chat template. See <a href="results.html">Results</a> for details.</p>
 
   <h2>Local coding agent on the same hardware</h2>
-  <p>The same two cards also run a local Opencode coding agent on llama.cpp, through ROCm or Vulkan. Setup, measured speeds and one ROCm trap are on the <a href="lechat.html">Harness</a> page.</p>
+  <p>The same two cards run a local Opencode coding agent with llama.cpp through ROCm or Vulkan. The <a href="lechat.html">Harness</a> page describes setup, measured speeds and a ROCm startup issue.</p>
 
   <h2>What you can reproduce from public artifacts</h2>
   <ul>
-    <li><strong>The engineering envelope.</strong> Load behaviour, weight footprint, KV-cache budget, and max-concurrency for each released checkpoint. These figures are on the <a href="results.html">Results</a> page and the model cards.</li>
+    <li><strong>Hardware envelope.</strong> Check whether each model loads, how much memory its weights occupy and how many simultaneous requests fit. The KV cache holds calculations for earlier tokens. Its capacity and the other figures appear on the <a href="results.html">Results</a> page and model cards.</li>
     <li><strong>The quantization.</strong> Re-quantize any base checkpoint against the published <a href="https://huggingface.co/datasets/mozarcik/clinical-pl-smpc-awq-calibration">calibration corpus</a> with the pinned <code>llm-compressor</code> version. The 8B and 12B were quantized locally on one R9700. The 70B family was quantized on an AMD Instinct MI300X (192 GB) via the AMD Developer Cloud on DigitalOcean, under the AMD Developer Program. A 70B AWQ pass needs more memory than two R9700 cards leave free. The scripts and their MI300X paths are under <code>calibration/quantization/</code>.</li>
     <li><strong>The methodology.</strong> The full Phase 1 and Phase 2 protocol, statistical design, and plotting scripts are in the repository.</li>
   </ul>

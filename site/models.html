@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Models · NaviMed-UMB</title>
-<meta name="description" content="Released Polish clinical-LLM AWQ checkpoints: the Llama-PLLuM-70B family (8 variants), two Run-3 consumer-GPU variants, and a shared SmPC calibration dataset.">
+<meta name="description" content="Polish AWQ models on Hugging Face include the Llama-PLLuM-70B family (8 variants) and two Run-3 variants. All share a clinical SmPC calibration dataset.">
 <link rel="canonical" href="https://kicrazom.github.io/navimed-umb/models.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="NaviMed-UMB">
 <meta property="og:title" content="Models · NaviMed-UMB">
-<meta property="og:description" content="Released Polish clinical-LLM AWQ checkpoints: the Llama-PLLuM-70B family (8 variants), two Run-3 consumer-GPU variants, and a shared SmPC calibration dataset.">
+<meta property="og:description" content="Polish AWQ models on Hugging Face include the Llama-PLLuM-70B family (8 variants) and two Run-3 variants. All share a clinical SmPC calibration dataset.">
 <meta property="og:url" content="https://kicrazom.github.io/navimed-umb/models.html">
 <meta name="twitter:card" content="summary">
 <link rel="stylesheet" href="assets/style.css">
@@ -21,7 +21,7 @@
 <aside class="sidebar">
   <div>
     <a class="brand" href="index.html">NaviMed<span>-UMB</span></a>
-    <p class="tagline">Local clinical-AI inference on consumer AMD GPUs.</p>
+    <p class="tagline">Running clinical language models locally on consumer AMD GPUs.</p>
   </div>
 
   <nav class="side-nav" aria-label="Primary">
@@ -44,7 +44,7 @@
     <div class="links">
       <a href="https://doi.org/10.5281/zenodo.19851346">Zenodo DOI</a>
       <a href="https://github.com/kicrazom/navimed-umb">GitHub repository</a>
-      <a href="https://huggingface.co/mozarcik">HuggingFace · mozarcik</a>
+      <a href="https://huggingface.co/mozarcik">Hugging Face · mozarcik</a>
     </div>
   </div>
 </aside>
@@ -53,15 +53,15 @@
 <div class="wrap">
 
   <h1>Released models &amp; dataset</h1>
-  <p class="lead">Eleven public artifacts on HuggingFace under the <a href="https://huggingface.co/mozarcik"><code>mozarcik/</code></a> namespace. Ten AWQ model cards and one reusable calibration dataset. To the author's knowledge, the first public AWQ W4A16 / vLLM-native quantization of each variant.</p>
+  <p class="lead">Eleven items are public on Hugging Face under <a href="https://huggingface.co/mozarcik"><code>mozarcik/</code></a>. Ten model cards document AWQ, a method that uses model activations to guide weight quantization. One shared dataset supplies calibration text. To the author's knowledge, these are the first public AWQ W4A16 quantizations of each variant with native vLLM support.</p>
 
   <div class="callout">
-    <p>All checkpoints are <strong>AWQ W4A16</strong> (4-bit weight, 16-bit activation) compressed-tensors. Each is calibrated on the shared Polish clinical SmPC corpus below. Each ships with dual-platform vLLM usage snippets, validated on AMD ROCm and portable to NVIDIA via the <code>awq_marlin</code> kernel. Every card states "to the author's knowledge, first public".</p>
+    <p>Each saved model (checkpoint) uses <strong>AWQ W4A16</strong> in compressed-tensors format (4-bit weights, 16-bit activations). All use the same Polish clinical calibration text from Summaries of Product Characteristics (SmPC). Each model card includes vLLM examples validated on AMD ROCm and portable to NVIDIA via the <code>awq_marlin</code> kernel. Every card states "to the author's knowledge, first public".</p>
   </div>
-  <p class="muted">The "first public" qualifier is based on a public HuggingFace search at release date. It is not a registry-level claim.</p>
+  <p class="muted">The "first public" qualifier reflects a search of public Hugging Face listings at release time. It is not a registry-level claim.</p>
 
   <h2>Llama-PLLuM-70B family: 8 variants</h2>
-  <p>Quantized from the <a href="https://huggingface.co/CYFRAGOVPL">CYFRAGOVPL</a> Llama-PLLuM-70B base / instruct / chat checkpoints. Calibration ran on an <strong>AMD Instinct MI300X</strong> via the AMD Developer Cloud, powered by DigitalOcean, under the AMD Developer Program. Its 192 GB of HBM3 holds the 70B in one calibration pass. Deployment then runs locally on <strong>2× R9700 (TP = 2)</strong>. Released 2026-05-23. License: <span class="pill lic-llama">llama3.1</span> (Llama 3.1 Community License). Each card ships with full <code>NOTICE</code> / <code>LICENSE</code> / <code>USE_POLICY.md</code> compliance.</p>
+  <p>The source checkpoints were the <a href="https://huggingface.co/CYFRAGOVPL">CYFRAGOVPL</a> Llama-PLLuM-70B base / instruct / chat models. Calibration used an <strong>AMD Instinct MI300X</strong> through the AMD Developer Cloud, powered by DigitalOcean, under the AMD Developer Program. Its 192 GB of HBM3 memory holds the 70B model for a single calibration pass. The quantized models run locally on <strong>2× R9700 (TP = 2)</strong>. Tensor parallelism (TP) divides each layer's work across the cards. The models were released on 2026-05-23 under <span class="pill lic-llama">llama3.1</span> (Llama 3.1 Community License). Each card complies with the <code>NOTICE</code> / <code>LICENSE</code> / <code>USE_POLICY.md</code> requirements.</p>
   <div class="table-scroll">
   <table>
     <thead><tr><th>Variant</th><th>Checkpoint</th><th>Base model</th><th>License</th></tr></thead>
@@ -79,7 +79,7 @@
   </div>
 
   <h2>Run-3 consumer-GPU variants: single R9700</h2>
-  <p>Released 2026-05-26. Unlike the 70B family, both were quantized locally on a <strong>single 32 GB R9700</strong> (TP = 1). They are small enough to calibrate on one consumer card. Both deploy on one consumer card under vLLM, leaving the second GPU free for a parallel sweep or co-located training. Each passed a 5/5 Polish-clinical Gate 1 sanity grid (see <a href="results.html">Results</a>).</p>
+  <p>Both variants were released on 2026-05-26. Unlike the 70B family, each was calibrated and quantized locally on a <strong>single 32 GB R9700</strong> (TP = 1). Each runs on one consumer card under vLLM, leaving the second GPU free for another benchmark or training. Both scored 5/5 on the Polish clinical Gate 1 checks for basic operation (see <a href="results.html">Results</a>).</p>
   <div class="table-scroll">
   <table>
     <thead><tr><th>Checkpoint</th><th>Base model</th><th>Base family</th><th>License</th></tr></thead>
@@ -102,11 +102,11 @@
   <p class="muted">The two Run-3 variants carry different licenses because they derive from different base families. The 8B is a Llama 3.1 derivative (Llama 3.1 Community License). The 12B is a Mistral-Nemo derivative (Apache 2.0).</p>
 
   <h2>Calibration dataset</h2>
-  <p>One AWQ calibration corpus, shared across all 8B / 12B / 70B quantizations. Cross-variant quantization-quality comparisons stay corpus-controlled.</p>
+  <p>All 8B / 12B / 70B AWQ variants use one calibration corpus. This keeps the calibration text constant when comparing quantization quality across variants.</p>
   <div class="card">
     <h3><a href="https://huggingface.co/datasets/mozarcik/clinical-pl-smpc-awq-calibration">mozarcik/clinical-pl-smpc-awq-calibration</a> <span class="pill lic-other">license: other</span></h3>
-    <p>418 fragments of Polish <em>Charakterystyka Produktu Leczniczego</em> (ChPL / SmPC) text published by the European Medicines Agency (EMA), ~512 tokens each. It covers 61 medicines drawn from a curated catalog of 81 INN across 9 NFZ drug programmes, with a pulmonology and thoracic oncology focus. <strong>No PHI.</strong> Reusable as a calibration corpus for other Polish-clinical quantization work.</p>
-    <p class="muted">Licensed separately from the repository. It derives from third-party EMA-published regulatory documents and is governed by the dataset's own license, not the root CC-BY-4.0 / MIT.</p>
+    <p>The corpus contains 418 passages of Polish <em>Charakterystyka Produktu Leczniczego</em> (ChPL / SmPC) text published by the European Medicines Agency (EMA). Each passage contains ~512 tokens, the units of text a model processes. The passages cover 61 medicines from a catalog of 81 international nonproprietary names (INN) across 9 NFZ drug programmes. The focus is pulmonology and thoracic oncology. <strong>No protected health information (PHI) is included.</strong> Researchers can reuse this corpus to calibrate other models for Polish clinical text.</p>
+    <p class="muted">The dataset derives from third-party regulatory documents published by EMA. Its separate license applies. The repository's CC-BY-4.0 / MIT licenses do not cover the dataset.</p>
   </div>
 
   <div class="callout embargo">

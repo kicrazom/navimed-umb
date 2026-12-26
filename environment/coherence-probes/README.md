@@ -1,46 +1,48 @@
 # AWQ-QA coherence probes (Gate 2)
 
-Output of the AWQ-QA Polish-language coherence probe — Gate 2 of the
-four-gate evaluation for the eight `Llama-PLLuM-70B-*-awq` checkpoints
+These AWQ-QA records help reviewers check whether the models still produce
+coherent Polish after quantization. Start with the verdict in each JSON file,
+then read the corresponding raw responses. This is Gate 2 of the four-gate
+evaluation for the eight `Llama-PLLuM-70B-*-awq` checkpoints
 (see `docs/sessions/2026-05-22-test-plan-phase2-70b-awq.md`).
 
 ## What this is
 
-A **vehicle-integrity check**. The eight checkpoints are first-party AWQ
-quantizations carrying a documented artifact: `llm-compressor` skips AWQ
-activation-scaling for `v_proj` on GQA-attention models. A Gate-1
-"not degenerate" verdict is insufficient — the probe confirms the
-quantized model still produces *coherent Polish text*.
+AWQ uses model activations to guide the reduction in precision of model weights.
+The project produced all eight checkpoints using this method.
+On models with grouped-query attention (GQA), `llm-compressor` skips the AWQ
+activation scaling step for `v_proj`. A Gate-1 check can rule out degenerate
+output without establishing that the model still produces coherent Polish.
 
-It is **not** a model-quality evaluation. It does not score reasoning,
-factual accuracy, fluency, or clinical utility. Per METHODOLOGY §8
-(Lerchner 2026), those are extrinsic properties of cognition, not of the
-inference vehicle. The probe answers one yes/no question: did the
-quantization step damage the model.
+This probe checks for damage from quantization. It does **not** evaluate model
+quality or score reasoning, factual accuracy, fluency or clinical utility.
+METHODOLOGY §8 (Lerchner 2026) limits the claims to the system running the model.
 
 ## Producer
 
-`scripts/awq_coherence_probe.py`, invoked by
-`scripts/sanity_sweep_pllum70b_awq.sh --stage probe`. Serves each model
-TP=2, `--enforce-eager`, env per METHODOLOGY §3.1; sends ~5 varied Polish
-prompts; auto-flags each response (language / non-degeneracy / length);
-retains the raw text for human spot-check.
+The command `scripts/sanity_sweep_pllum70b_awq.sh --stage probe` runs
+`scripts/awq_coherence_probe.py`. Each model runs with TP=2 (tensor parallelism
+splits each layer across both GPUs), `--enforce-eager` and the environment
+settings in METHODOLOGY §3.1. The script sends ~5 varied Polish prompts.
+It checks language, non-degeneracy and length, and saves the responses for human review.
 
 ## Files
 
-- `<date>-<model>-coherence-probe.json` — structured record:
-  per-prompt status, mechanical auto-flags, aggregate verdict
-  (`PASS` / `REVIEW` / `FAIL`).
-- `<date>-<model>-coherence-raw.txt` — raw model output, verbatim, for
-  human spot-check.
+- `<date>-<model>-coherence-probe.json` records each prompt's status,
+  automatic flags and overall verdict (`PASS` / `REVIEW` / `FAIL`).
+- `<date>-<model>-coherence-raw.txt` contains the exact model responses
+  for human review.
 
 ## Verdict semantics
 
-- `PASS` — every prompt returned `ok` and cleared all three auto-flags.
-- `REVIEW` — at least one flagged response; raises a flag for human
-  review. Does **not** by itself decide re-quantization — that decision
-  belongs to the maintainer (the `v_proj` artifact is real).
-- `FAIL` — the model never reached serving readiness.
+- `PASS` means every prompt returned `ok` and passed all three automatic checks.
+- `REVIEW` means at least one response needs human review. The flag alone does
+  **not** determine whether to repeat quantization. The maintainer makes that
+  decision, taking the documented `v_proj` issue into account.
+- `FAIL` means the model never became ready to serve requests.
+
+The repetition check can flag short, correct answers. A human pass can override
+the automatic verdict for the sweep. The log retains both verdicts.
 
 ## Embargo
 

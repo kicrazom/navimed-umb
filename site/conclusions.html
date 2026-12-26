@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Conclusions · NaviMed-UMB</title>
-<meta name="description" content="What the project establishes: open-weight Polish clinical LLMs run on-premise on a consumer dual AMD R9700 workstation, plus the gfx1201 engineering findings behind the released checkpoints.">
+<meta name="description" content="Which Polish clinical language models ran locally on two consumer AMD R9700 cards and which gfx1201 settings they required.">
 <link rel="canonical" href="https://kicrazom.github.io/navimed-umb/conclusions.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="NaviMed-UMB">
 <meta property="og:title" content="Conclusions · NaviMed-UMB">
-<meta property="og:description" content="What the project establishes: open-weight Polish clinical LLMs run on-premise on a consumer dual AMD R9700 workstation, plus the gfx1201 engineering findings behind the released checkpoints.">
+<meta property="og:description" content="Which Polish clinical language models ran locally on two consumer AMD R9700 cards and which gfx1201 settings they required.">
 <meta property="og:url" content="https://kicrazom.github.io/navimed-umb/conclusions.html">
 <meta name="twitter:card" content="summary">
 <link rel="stylesheet" href="assets/style.css">
@@ -21,7 +21,7 @@
 <aside class="sidebar">
   <div>
     <a class="brand" href="index.html">NaviMed<span>-UMB</span></a>
-    <p class="tagline">Local clinical-AI inference on consumer AMD GPUs.</p>
+    <p class="tagline">Running clinical language models locally on consumer AMD GPUs.</p>
   </div>
 
   <nav class="side-nav" aria-label="Primary">
@@ -44,7 +44,7 @@
     <div class="links">
       <a href="https://doi.org/10.5281/zenodo.19851346">Zenodo DOI</a>
       <a href="https://github.com/kicrazom/navimed-umb">GitHub repository</a>
-      <a href="https://huggingface.co/mozarcik">HuggingFace · mozarcik</a>
+      <a href="https://huggingface.co/mozarcik">Hugging Face · mozarcik</a>
     </div>
   </div>
 </aside>
@@ -53,17 +53,17 @@
 <div class="wrap">
 
   <h1>Conclusions</h1>
-  <p class="lead">What the project establishes, and the engineering findings behind it. No performance numbers. Throughput, latency, and energy stay embargoed until the papers are published (see <a href="results.html">Results</a> and <a href="limitations.html">Limitations</a>).</p>
+  <p class="lead">These findings describe the hardware and software needed to run the models locally. Throughput measures the rate of text generation. Latency measures how long a request takes. No performance numbers. Throughput, latency, and energy stay embargoed until the papers are published (see <a href="results.html">Results</a> and <a href="limitations.html">Limitations</a>).</p>
 
-  <h2>What this establishes</h2>
-  <p>Open-weight Polish clinical language models (the Llama-PLLuM family and Bielik) run <strong>on-premise on a consumer dual AMD Radeon AI PRO R9700 workstation</strong> (64 GB VRAM) under vLLM / ROCm, with no patient data leaving the building. The project ships three concrete artifacts: a set of <a href="models.html">public AWQ checkpoints</a> (the first vLLM-native W4A16 quantization of each variant, to the author's knowledge), a shared SmPC calibration dataset, and a <a href="reproduce.html">documented, reproducible method</a> with its public <a href="results.html">engineering envelope</a> (weight footprint, KV-cache budget, max-concurrency, Gate-1 sanity).</p>
-  <p>The single-card AWQ variants (8B, 12B) leave the second R9700 free for a parallel sweep or co-located training; the 70B family uses both cards at TP&nbsp;=&nbsp;2. This is a deployment profile a clinic or department can actually own and run.</p>
+  <h2>Which models run locally</h2>
+  <p>The Llama-PLLuM family and Bielik are open-weight Polish clinical language models. They run <strong>locally on a consumer workstation with two AMD Radeon AI PRO R9700 cards</strong> (64 GB of graphics memory, or VRAM) under vLLM / ROCm. Patient data stays on site when the system makes no external API calls and sends no telemetry. The project provides three resources. The <a href="models.html">public AWQ checkpoints</a> contain saved model weights. AWQ uses model activations to guide the reduction in weight precision. To the author's knowledge, these are the first vLLM-native W4A16 quantizations of each variant. The models share a calibration dataset of drug information (SmPC). The <a href="reproduce.html">documented, reproducible method</a> establishes the public <a href="results.html">hardware envelope</a>. It covers weight storage, memory for calculations from earlier tokens (the KV cache), maximum simultaneous requests and Gate-1 checks.</p>
+  <p>The AWQ variants (8B, 12B) each leave the second R9700 free for another benchmark or training. The 70B family uses both cards at TP&nbsp;=&nbsp;2. Tensor parallelism (TP) splits work within each layer across the cards. This configuration can run on equipment owned by a clinic or department.</p>
 
   <h2>Engineering findings</h2>
-  <p>Bringing these models up on RDNA&nbsp;4 (gfx1201) surfaced three runtime facts. These are engineering notes only, with no performance numbers. First, <code>enforce_eager</code> is mandatory: with hybrid attention the default CUDA-graph path crashes on gfx1201 (<code>HSA_STATUS_ERROR_INVALID_PACKET_FORMAT</code>), and setting <code>enforce_eager=True</code> resolves it. That is a runtime constraint, not a model defect. Second, on this gfx1201 / ROCm&nbsp;7.2.0 / vLLM&nbsp;0.19.0 build the AWQ kernels run slower than BF16 for the same model; the RDNA&nbsp;4 kernels are still young, and the size of that gap is embargoed. Third, the Gate-1 sanity check bypasses the chat template, sending prompts straight to <code>/v1/completions</code>, because the chat-template path produced failures that came from the harness rather than the model, so the documented pattern skips it.</p>
+  <p>Tests on RDNA&nbsp;4 (gfx1201) identified three issues. These engineering notes contain no performance numbers. First, hybrid attention requires <code>enforce_eager</code>. The default CUDA graph capture crashes on gfx1201 (<code>HSA_STATUS_ERROR_INVALID_PACKET_FORMAT</code>). Setting <code>enforce_eager=True</code> resolves this runtime problem. The failure does not indicate a model defect. Second, on this gfx1201 / ROCm&nbsp;7.2.0 / vLLM&nbsp;0.19.0 build, AWQ routines run more slowly than BF16 floating-point routines for the same model. The RDNA&nbsp;4 routines are still evolving, and the size of that gap is embargoed. Third, the Gate-1 check sends prompts directly to <code>/v1/completions</code>. Using the chat template caused failures in the test software itself.</p>
 
   <h2>What remains</h2>
-  <p>The performance story, meaning per-N throughput, latency distributions, energy per token, and any quantization-vs-quantization comparison, is held back until peer-reviewed publication. The <a href="methodology.html">method</a> page documents the plot design; the numbers fill in by a data swap once the papers are out, with the layout unchanged.</p>
+  <p>The performance story, meaning per-N throughput, latency distributions, energy per token, and any quantization-vs-quantization comparison, is held back until peer-reviewed publication. The <a href="methodology.html">methodology</a> page explains the plots. Once the papers appear, the data can be added without changing the layout.</p>
 
 </div>
 

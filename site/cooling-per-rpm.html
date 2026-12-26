@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fan efficiency per RPM · NaviMed-UMB</title>
-<meta name="description" content="Two CPU cooler fan sets on the same 9950X3D workstation, normalized per revolution: thermal cost and acoustic intensity per unit of fan rotation.">
+<meta name="description" content="The same 9950X3D workstation ran with two CPU coolers. The comparison relates temperature rise and sound readings to fan speed.">
 <link rel="canonical" href="https://kicrazom.github.io/navimed-umb/cooling-per-rpm.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="NaviMed-UMB">
 <meta property="og:title" content="Fan efficiency per RPM · NaviMed-UMB">
-<meta property="og:description" content="Two CPU cooler fan sets on the same 9950X3D workstation, normalized per revolution: thermal cost and acoustic intensity per unit of fan rotation.">
+<meta property="og:description" content="The same 9950X3D workstation ran with two CPU coolers. The comparison relates temperature rise and sound readings to fan speed.">
 <meta property="og:url" content="https://kicrazom.github.io/navimed-umb/cooling-per-rpm.html">
 <meta name="twitter:card" content="summary">
 <link rel="stylesheet" href="assets/style.css">
@@ -36,7 +36,7 @@
 <aside class="sidebar">
   <div>
     <a class="brand" href="index.html">NaviMed<span>-UMB</span></a>
-    <p class="tagline">Local clinical-AI inference on consumer AMD GPUs.</p>
+    <p class="tagline">Running clinical language models locally on consumer AMD GPUs.</p>
   </div>
 
   <nav class="side-nav" aria-label="Primary">
@@ -59,7 +59,7 @@
     <div class="links">
       <a href="https://doi.org/10.5281/zenodo.19851346">Zenodo DOI</a>
       <a href="https://github.com/kicrazom/navimed-umb">GitHub repository</a>
-      <a href="https://huggingface.co/mozarcik">HuggingFace · mozarcik</a>
+      <a href="https://huggingface.co/mozarcik">Hugging Face · mozarcik</a>
     </div>
     <div class="langbar" role="group" aria-label="Language / Język">
       <button type="button" data-set="en" aria-pressed="true">EN</button>
@@ -71,20 +71,20 @@
 <main id="main">
 <div class="wrap">
 
-  <h1 data-l="en">Fans normalized per revolution</h1>
-  <h1 data-l="pl">Wentylatory w przeliczeniu na obrót</h1>
+  <h1 data-l="en">CPU cooling and noise per revolution</h1>
+  <h1 data-l="pl">Chłodzenie procesora i hałas w przeliczeniu na obrót</h1>
 
-  <p class="lead" data-l="en">Two CPU cooler fan sets, same workstation, same 40-minute all-core load. Once the thermal result is a tie, the interesting question is what each set had to spin to get there.</p>
-  <p class="lead" data-l="pl">Dwa zestawy wentylatorów CPU, ta sama stacja, to samo 40-minutowe obciążenie all-core. Skoro wynik termiczny to remis, ciekawe staje się pytanie, ile każdy zestaw musiał się nakręcić, żeby go osiągnąć.</p>
+  <p class="lead" data-l="en">Two CPU coolers produced similar temperatures on the same workstation during a 40-minute load on all cores. How fast did the fans turn in each configuration?</p>
+  <p class="lead" data-l="pl">Dwa układy chłodzenia procesora dały podobne temperatury na tej samej stacji podczas 40-minutowego obciążenia wszystkich rdzeni. Z jaką prędkością obracały się wentylatory w każdym z układów?</p>
 
   <div class="callout warning">
-    <p data-l="en"><strong>RPM is not work.</strong> The physical quantities are airflow (CFM) and static pressure. Revolutions per minute is only a proxy, and a weak one across different fan frames, blade geometries, and heat-exchanger types. Everything below is a <em>constructed index</em> for comparing two specific configurations on one machine, not a physical measurement and not a general claim about towers versus AIOs.</p>
-    <p data-l="pl"><strong>RPM to nie praca.</strong> Wielkościami fizycznymi są przepływ powietrza (CFM) i ciśnienie statyczne. Obroty na minutę to jedynie przybliżenie, słabe, gdy porównuje się różne ramki, geometrie łopatek i typy wymienników ciepła. Wszystko poniżej to <em>wskaźnik skonstruowany</em> do porównania dwóch konkretnych konfiguracji na jednej maszynie, nie pomiar fizyczny i nie ogólna teza o wieżach kontra AIO.</p>
+    <p data-l="en"><strong>Revolutions per minute (RPM) measure speed.</strong> They do not measure work, airflow (CFM) or static pressure. Fan speed is a weak proxy when frames, blade shapes or heat exchangers differ. Each <em>calculated index</em> below compares two specific configurations on one machine. Neither index is a direct physical measurement or a general comparison of air towers and all-in-one liquid coolers (AIOs).</p>
+    <p data-l="pl"><strong>Liczba obrotów na minutę (RPM) określa prędkość obrotową.</strong> Nie mierzy pracy, przepływu powietrza (CFM) ani ciśnienia statycznego. Słabo je przybliża, gdy wentylatory różnią się ramkami, geometrią łopatek lub typem wymiennika ciepła. Każdy <em>obliczony wskaźnik</em> służy wyłącznie do porównania dwóch konfiguracji na jednej stacji. Wskaźniki nie są bezpośrednimi pomiarami fizycznymi. Nie pozwalają też na ogólne wnioski o chłodzeniu wieżowym i zintegrowanych zestawach chłodzenia cieczą (AIO).</p>
   </div>
 
 
-  <h2 data-l="en">The machine, before and after</h2>
-  <h2 data-l="pl">Maszyna przed i po</h2>
+  <h2 data-l="en">Workstation before and after the change</h2>
+  <h2 data-l="pl">Stacja przed wymianą chłodzenia i po niej</h2>
 
   <div class="ba">
     <figure>
@@ -130,12 +130,12 @@
   </table>
   </div>
 
-  <p class="muted" data-l="en">Sound measured with the same phone app (SPL Meter, KTW Apps) at the same 50 cm distance during the load phase. Uncalibrated microphone: the <em>difference</em> is meaningful, the absolute values are app readings, not calibrated dBA.</p>
-  <p class="muted" data-l="pl">Dźwięk mierzony tą samą aplikacją telefonu (SPL Meter, KTW Apps), z tej samej odległości 50 cm, w fazie obciążenia. Mikrofon nieskalibrowany: sens ma <em>różnica</em>, wartości bezwzględne to wskazania aplikacji, nie skalibrowane dBA.</p>
+  <p class="muted" data-l="en">The same phone app (SPL Meter, KTW Apps) measured sound under load from a distance of 50 cm. The microphone was uncalibrated. Only the <em>difference</em> is meaningful. The absolute values are app readings without calibration in dBA.</p>
+  <p class="muted" data-l="pl">Poziom dźwięku mierzono pod obciążeniem tą samą aplikacją w telefonie (SPL Meter, KTW Apps) z odległości 50 cm. Mikrofon nie był skalibrowany, więc znaczenie ma tylko <em>różnica</em>. Wartości bezwzględne to wskazania aplikacji bez kalibracji w dBA.</p>
 
 
-  <h2 data-l="en">The measurement itself</h2>
-  <h2 data-l="pl">Sam pomiar</h2>
+  <h2 data-l="en">Temperature and clock speed over time</h2>
+  <h2 data-l="pl">Zmiany temperatury i taktowania w czasie</h2>
 
   <figure class="chartfig">
     <img data-l="en" src="assets/cooling-timeseries-en.png" loading="lazy"
@@ -143,16 +143,16 @@
     <img data-l="pl" src="assets/cooling-timeseries-pl.png" loading="lazy"
          alt="Dwa wykresy liniowe w zakresie 60 minut. Górny: przyrost temperatury nad otoczeniem dla trzech przebiegów. Wieża powietrzna i chłodzenie cieczą z pracującymi wentylatorami pokrywają się przy 56 K pod obciążeniem, a chłodzenie cieczą ze stojącymi wentylatorami leży około 4 K wyżej. Dolny: zegar, praktycznie identyczny około 5000 MHz we wszystkich przebiegach.">
     <figcaption>
-      <span data-l="en">Both valid runs sit on top of each other for the full 40-minute load phase, and the clocks are indistinguishable. The dashed grey line is the invalid run (the same cooler with its radiator fans stopped), kept only as a negative control. Data processed with Polars; the script and raw CSVs are in <code>bom/cooling-test/</code>.</span>
-      <span data-l="pl">Oba ważne przebiegi leżą na sobie przez całe 40 minut obciążenia, a zegary są nieodróżnialne. Szara linia przerywana to przebieg nieważny (to samo chłodzenie z zatrzymanymi wentylatorami chłodnicy), zachowany wyłącznie jako kontrola negatywna. Dane przetworzone w Polars; skrypt i surowe CSV leżą w <code>bom/cooling-test/</code>.</span>
+      <span data-l="en">The temperature curves for both valid runs overlap throughout the 40-minute load period. Clock speeds are indistinguishable. The dashed grey line shows the invalid run with the radiator fans stopped, retained only as a negative control. The analysis used Polars. The script and raw CSV files are in <code>bom/cooling-test/</code>.</span>
+      <span data-l="pl">Krzywe temperatury z obu prawidłowych pomiarów pokrywają się przez całe 40 minut obciążenia. Nie widać różnicy w taktowaniu. Szara linia przerywana oznacza unieważniony pomiar przy zatrzymanych wentylatorach chłodnicy, zachowany wyłącznie jako kontrola negatywna. Do analizy użyto biblioteki Polars. Skrypt i źródłowe pliki CSV są w <code>bom/cooling-test/</code>.</span>
     </figcaption>
   </figure>
 
   <h2 data-l="en">Normalized per revolution</h2>
   <h2 data-l="pl">W przeliczeniu na obrót</h2>
 
-  <p data-l="en">Two indices. <strong>Thermal cost</strong> multiplies temperature rise by rotation. Lower is better, because you want both a cold CPU and slow fans. <strong>Acoustic intensity</strong> converts dBA to a linear scale (I ∝ 10<sup>dBA/10</sup>) before dividing, because decibels are logarithmic and must never be divided directly.</p>
-  <p data-l="pl">Dwa wskaźniki. <strong>Koszt termiczny</strong> mnoży przyrost temperatury przez obroty. Niżej znaczy lepiej, bo chcesz jednocześnie zimnego procesora i wolnych wentylatorów. <strong>Natężenie akustyczne</strong> przelicza dBA na skalę liniową (I ∝ 10<sup>dBA/10</sup>) przed dzieleniem, bo decybele są logarytmiczne i nigdy nie wolno ich dzielić wprost.</p>
+  <p data-l="en">The two indices combine temperature or sound with fan speed. <strong>Thermal cost</strong> multiplies the temperature rise above room temperature (ΔT) by rotational speed. A lower value favours a cooler CPU and slower fans. For <strong>acoustic intensity</strong>, first convert dBA to a linear scale (I ∝ 10<sup>dBA/10</sup>). Decibels are logarithmic, so divide by rotational speed only after this conversion.</p>
+  <p data-l="pl">Dwa wskaźniki zestawiają temperaturę lub hałas z prędkością obrotową. <strong>Koszt termiczny</strong> to iloczyn przyrostu temperatury ponad temperaturę otoczenia (ΔT) i prędkości obrotowej. Niższa wartość premiuje niższą temperaturę procesora i wolniejsze obroty. Aby obliczyć <strong>natężenie akustyczne</strong>, najpierw przeliczamy dBA na skalę liniową (I ∝ 10<sup>dBA/10</sup>). Skala decybelowa jest logarytmiczna, więc dopiero po przeliczeniu dzielimy wynik przez prędkość obrotową.</p>
 
   <div class="table-scroll">
   <table>
@@ -192,55 +192,55 @@
   <div class="verdict">
     <div class="card win-a">
       <p class="big">2.29×</p>
-      <p data-l="en"><strong>The tower converts rotation into cooling far better.</strong> The AIO needs 2.26× the total rotation to land the same temperature.</p>
-      <p data-l="pl"><strong>Wieża znacznie lepiej zamienia obroty w chłodzenie.</strong> AIO potrzebuje 2,26× więcej sumy obrotów, żeby trafić w tę samą temperaturę.</p>
+      <p data-l="en"><strong>The air tower had a lower total thermal cost.</strong> At a similar temperature, the AIO recorded 2.26× the tower's total rotational speed.</p>
+      <p data-l="pl"><strong>Chłodzenie wieżowe miało niższy łączny koszt termiczny.</strong> Przy podobnej temperaturze suma prędkości obrotowych w AIO wyniosła 2,26× tyle co w układzie wieżowym.</p>
     </div>
     <div class="card win-c">
       <p class="big">−71%</p>
-      <p data-l="en"><strong>The AIO fans are far quieter per revolution.</strong> Per unit of rotation they emit 71% less acoustic intensity, which is why 2.26× the spinning still measures quieter.</p>
-      <p data-l="pl"><strong>Wentylatory AIO są dużo cichsze na obrót.</strong> Na jednostkę obrotu emitują o 71% mniej natężenia akustycznego, dlatego 2,26× więcej kręcenia i tak wychodzi ciszej.</p>
+      <p data-l="en"><strong>The AIO had lower acoustic intensity per revolution.</strong> The calculated value was 71% lower. Overall sound readings were slightly lower even at 2.26× the total rotational speed.</p>
+      <p data-l="pl"><strong>Natężenie akustyczne w przeliczeniu na obrót było niższe dla AIO.</strong> Obliczona wartość była o 71% niższa. Poziom dźwięku całej stacji był nieco niższy, choć suma prędkości obrotowych wynosiła 2,26× tyle co przy chłodzeniu wieżowym.</p>
     </div>
   </div>
 
   <h2 data-l="en">What this means</h2>
   <h2 data-l="pl">Co z tego wynika</h2>
 
-  <p data-l="en">The two effects point in opposite directions and very nearly cancel. At the operating point the machine lands on the same temperature and a barely-different noise level, so the choice between these coolers is not a thermal decision. The per-revolution view explains <em>why</em> the tie happens rather than changing it.</p>
-  <p data-l="pl">Oba efekty działają w przeciwne strony i niemal się znoszą. W punkcie pracy maszyna ląduje na tej samej temperaturze i ledwie różnym poziomie hałasu, więc wybór między tymi chłodzeniami nie jest decyzją termiczną. Spojrzenie „na obrót" tłumaczy, <em>dlaczego</em> wychodzi remis. Nie zmienia go.</p>
+  <p data-l="en">At the tested settings the effects nearly cancelled out. Both coolers produced similar temperatures and the noise levels differed only slightly. Temperature alone gives no basis for choosing between them. The indices help explain <em>why</em> different speeds can accompany similar results.</p>
+  <p data-l="pl">W badanych warunkach oba efekty niemal się równoważyły. Temperatura była podobna, a poziom hałasu różnił się nieznacznie. Sama temperatura nie daje podstaw do wyboru układu. Wskaźniki pomagają wyjaśnić, <em>dlaczego</em> przy różnych prędkościach obrotowych wyniki były podobne.</p>
 
   <div class="callout">
-    <p data-l="en"><strong>Interpretation, not measurement.</strong> A plausible reading is that the liquid cooler inserts an extra transfer stage (die → coldplate → water → radiator → air) where the tower goes die → baseplate → heatpipes → fins → air. More stages means more total thermal resistance, so more airflow is needed for the same result. This test did not measure stage-by-stage resistance and cannot confirm that mechanism.</p>
-    <p data-l="pl"><strong>Interpretacja, nie pomiar.</strong> Prawdopodobne wyjaśnienie: chłodzenie cieczą dokłada dodatkowy etap przekazu ciepła (rdzeń → coldplate → woda → chłodnica → powietrze) tam gdzie wieża idzie rdzeń → podstawa → ciepłowody → żeberka → powietrze. Więcej etapów to większa sumaryczna oporność cieplna, więc ten sam wynik wymaga większego przepływu. Ten test nie mierzył oporności etap po etapie i nie potwierdza tego mechanizmu.</p>
+    <p data-l="en"><strong>Possible explanation.</strong> In the liquid cooler, heat travels from the processor die through the cold plate, water and radiator to the air. In the tower, heat passes from the die through the baseplate, heat pipes and fins to the air. Heat transfer through the liquid could increase total thermal resistance and require more airflow for the same cooling. The test did not measure resistance at each stage and cannot confirm this mechanism.</p>
+    <p data-l="pl"><strong>Możliwe wyjaśnienie.</strong> W układzie cieczowym droga ciepła przebiega od rdzenia przez płytkę chłodzącą, wodę i chłodnicę do powietrza. W układzie wieżowym ciepło przechodzi z rdzenia przez podstawę, ciepłowody i żeberka do powietrza. Przekazywanie ciepła przez ciecz mogłoby zwiększać całkowity opór cieplny i wymagać większego przepływu powietrza. Nie zmierzono oporu na poszczególnych etapach, więc test nie potwierdza tego mechanizmu.</p>
   </div>
 
   <h2 data-l="en">Limits of this comparison</h2>
   <h2 data-l="pl">Ograniczenia tego porównania</h2>
 
   <ul>
-    <li data-l="en"><strong>RPM is a proxy, not work.</strong> Two fans at equal RPM can move very different volumes of air. Comparing rotation across a fin stack and a 420 mm radiator is indicative only.</li>
-    <li data-l="pl"><strong>RPM to przybliżenie, nie praca.</strong> Dwa wentylatory na tych samych obrotach mogą przetłaczać zupełnie różne objętości powietrza. Porównywanie obrotów między blokiem żeberek a chłodnicą 420 mm jest wyłącznie orientacyjne.</li>
+    <li data-l="en"><strong>RPM is an indirect indicator.</strong> Two fans at equal RPM can move very different volumes of air. Comparing rotation across a fin stack and a 420 mm radiator is indicative only.</li>
+    <li data-l="pl"><strong>Prędkość obrotowa jest wskaźnikiem pośrednim.</strong> Dwa wentylatory na tych samych obrotach mogą przetłaczać zupełnie różne objętości powietrza. Porównywanie obrotów między blokiem żeberek a chłodnicą 420 mm jest wyłącznie orientacyjne.</li>
 
-    <li data-l="en"><strong>The sound reading is whole-machine.</strong> It includes case fans, GPU and PSU, not just the CPU cooler. Attributing all of it to the CPU fans overstates both figures.</li>
-    <li data-l="pl"><strong>Odczyt dźwięku obejmuje całą maszynę.</strong> Zawiera wentylatory obudowy, GPU i zasilacz, nie tylko chłodzenie CPU. Przypisanie całości wentylatorom CPU zawyża obie liczby.</li>
+    <li data-l="en"><strong>The sound reading covers the whole workstation.</strong> It includes the case fans, GPU and power supply (PSU). Attributing all the sound to the CPU fans overstates both figures.</li>
+    <li data-l="pl"><strong>Pomiar obejmuje całą stację.</strong> Na wynik wpływają też wentylatory obudowy, karta graficzna i zasilacz. Przypisanie całego hałasu wentylatorom procesora zawyża obie wartości.</li>
 
-    <li data-l="en"><strong>Room background was not measured.</strong> Without it, an unknown share of 51–55 dBA belongs to the room rather than the machine.</li>
-    <li data-l="pl"><strong>Nie zmierzono tła pomieszczenia.</strong> Bez tego nieznana część z 51–55 dBA należy do pokoju, a nie do maszyny.</li>
+    <li data-l="en"><strong>Background noise was not measured.</strong> It is unclear how much of the 51–55 dBA reading came from the room.</li>
+    <li data-l="pl"><strong>Nie zmierzono hałasu tła.</strong> Nie wiadomo, w jakim stopniu hałas w pomieszczeniu wpłynął na wynik 51–55 dBA.</li>
 
-    <li data-l="en"><strong>The RPM figure comes from a channel of unsettled origin.</strong> The 2162 RPM is read from <code>CPU_Opt</code>, and the report leaves open whether that channel reports the radiator fans or the pump. Every per-revolution figure on this page inherits that uncertainty.</li>
-    <li data-l="pl"><strong>Liczba obrotów pochodzi z kanału o nierozstrzygniętym źródle.</strong> 2162 obr/min odczytano z <code>CPU_Opt</code>, a raport pozostawia otwarte, czy ten kanał pokazuje wentylatory chłodnicy, czy pompę. Każdy wskaźnik „na obrót” na tej stronie dziedziczy tę niepewność.</li>
+    <li data-l="en"><strong>The source of the RPM reading is uncertain.</strong> The 2162 RPM reading from <code>CPU_Opt</code> may describe the radiator fans or the pump. This uncertainty affects every per-revolution figure on this page.</li>
+    <li data-l="pl"><strong>Nie wiadomo, którego elementu dotyczy odczyt.</strong> Wartość 2162 obr/min z kanału <code>CPU_Opt</code> może dotyczyć wentylatorów chłodnicy albo pompy. Ta niepewność dotyczy wszystkich wskaźników w przeliczeniu na obrót.</li>
 
     <li data-l="en"><strong>The 0.7 K thermal difference is below the resolution of this test.</strong> Do not read it as either cooler being better under load.</li>
-    <li data-l="pl"><strong>Różnica 0,7 K jest poniżej rozdzielczości tego testu.</strong> Nie czytaj jej jako przewagi któregokolwiek chłodzenia pod obciążeniem.</li>
+    <li data-l="pl"><strong>Różnica 0,7 K jest poniżej rozdzielczości tego testu.</strong> Nie można na tej podstawie stwierdzić, który układ lepiej chłodzi procesor pod obciążeniem.</li>
   </ul>
 
   <h2 data-l="en">Method and provenance</h2>
-  <h2 data-l="pl">Metoda i proweniencja</h2>
+  <h2 data-l="pl">Metoda i źródła danych</h2>
 
-  <p data-l="en">AMD Ryzen 9 9950X3D, 16C/32T. Each run: 10 min idle → 40 min <code>stress-ng matrixprod</code> on all 32 threads → 10 min cooldown, sensors sampled every 5 s from <code>k10temp</code> and <code>asus-ec-sensors</code>. Comparison metric is ΔT over ambient, because ambient differed between runs. Fan RPM read from the <code>CPU_Opt</code> channel. Load-phase figures are the mean of the final 10 minutes.</p>
-  <p data-l="pl">AMD Ryzen 9 9950X3D, 16C/32T. Każdy przebieg: 10 min bezczynności → 40 min <code>stress-ng matrixprod</code> na wszystkich 32 wątkach → 10 min stygnięcia, próbkowanie sensorów co 5 s z <code>k10temp</code> i <code>asus-ec-sensors</code>. Metryką porównawczą jest ΔT nad otoczeniem, bo ambient różnił się między przebiegami. Obroty odczytane z kanału <code>CPU_Opt</code>. Wartości fazy obciążenia to średnia z ostatnich 10 minut.</p>
+  <p data-l="en">The test used an AMD Ryzen 9 9950X3D, 16C/32T. Each run began with 10 min at idle, followed by 40 min of <code>stress-ng matrixprod</code> on all 32 threads and 10 min of cooling. Readings came every 5 s from <code>k10temp</code> and <code>asus-ec-sensors</code>. Room temperature varied between runs, so the comparison uses temperature rise above ambient (ΔT). The RPM reading came from <code>CPU_Opt</code>. Load averages cover the final 10 minutes.</p>
+  <p data-l="pl">Testy przeprowadzono na procesorze AMD Ryzen 9 9950X3D, 16C/32T. Po 10 min bezczynności uruchamiano na 40 min <code>stress-ng matrixprod</code> na wszystkich 32 wątkach. Następnie procesor stygł przez 10 min. Odczyty z czujników pobierano co 5 s za pomocą <code>k10temp</code> i <code>asus-ec-sensors</code>. Temperatura pomieszczenia różniła się między pomiarami, dlatego porównano przyrost temperatury ponad temperaturę otoczenia (ΔT). Prędkość obrotową odczytano z kanału <code>CPU_Opt</code>. Średnie pod obciążeniem obejmują ostatnie 10 minut.</p>
 
-  <p class="muted" data-l="en">Source runs: <code>noctua_20260731-2232.csv</code> (ambient 24.5 °C) and <code>lc142-fanC_20260823-0833.csv</code> (ambient 24.0 °C). Script, raw CSVs and the full report live in <code>bom/cooling-test/</code>. A third run exists and is <strong>invalid</strong>: its radiator fans were stopped throughout; it is retained only as a negative control.</p>
-  <p class="muted" data-l="pl">Przebiegi źródłowe: <code>noctua_20260731-2232.csv</code> (otoczenie 24,5 °C) i <code>lc142-fanC_20260823-0833.csv</code> (otoczenie 24,0 °C). Skrypt, surowe CSV i pełny raport leżą w <code>bom/cooling-test/</code>. Istnieje trzeci przebieg i jest <strong>nieważny</strong>: jego wentylatory chłodnicy stały przez cały czas; zachowany wyłącznie jako kontrola negatywna.</p>
+  <p class="muted" data-l="en">Source runs: <code>noctua_20260731-2232.csv</code> (ambient 24.5 °C) and <code>lc142-fanC_20260823-0833.csv</code> (ambient 24.0 °C). The script, raw CSV files and full report are in <code>bom/cooling-test/</code>. A third run was <strong>invalid</strong> because the radiator fans never turned. It remains only as a negative control.</p>
+  <p class="muted" data-l="pl">Przebiegi źródłowe: <code>noctua_20260731-2232.csv</code> (otoczenie 24,5 °C) i <code>lc142-fanC_20260823-0833.csv</code> (otoczenie 24,0 °C). Skrypt, źródłowe pliki CSV i pełny raport są w <code>bom/cooling-test/</code>. Trzeci pomiar <strong>unieważniono</strong>, ponieważ wentylatory chłodnicy nie pracowały przez cały test. Zachowano go wyłącznie jako kontrolę negatywną.</p>
 
 </div>
 

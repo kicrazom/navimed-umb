@@ -1,17 +1,17 @@
 # Environment manifests
 
-Snapshots of the software and system environment used for benchmarks
-in this repository. Each snapshot is dated and corresponds to a
-specific session or release.
+These dated records help researchers recreate the software and system settings
+for a benchmark session or release. Start with the short version list below,
+then check the full package list and operating system details.
 
 ## Files (2026-04-26 snapshot — release v0.1.0)
 
-- `critical_versions_2026-04-26.txt` — short list of the most
-  important runtime versions (Python, vLLM, PyTorch, HIP, etc.).
-- `pip_freeze_2026-04-26.txt` — full `pip freeze` from the vLLM
-  virtual environment.
-- `system_info_2026-04-26.txt` — kernel, distribution, ROCm runtime,
-  CPU info from `uname`, `lsb_release`, `rocm-smi --version`, `lscpu`.
+- `critical_versions_2026-04-26.txt` lists the main software versions,
+  including Python, vLLM, PyTorch and HIP.
+- `pip_freeze_2026-04-26.txt` records all packages installed in the vLLM
+  virtual environment using `pip freeze`.
+- `system_info_2026-04-26.txt` records the kernel, operating system distribution,
+  ROCm runtime and CPU details from `uname`, `lsb_release`, `rocm-smi --version` and `lscpu`.
 
 ## Cited from
 
@@ -21,5 +21,5 @@ specific session or release.
 
 ## Versioning
 
-New manifests added on stack changes (new model, ROCm/PyTorch/vLLM
-upgrade). Older manifests remain in git history.
+New records accompany model changes and ROCm/PyTorch/vLLM upgrades.
+Earlier records remain in Git history.
