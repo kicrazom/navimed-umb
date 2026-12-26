@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Limitations · NaviMed-UMB</title>
-<meta name="description" content="What NaviMed-UMB does not claim: no clinical use, no clinical-accuracy measurement, single-workstation scope, backend-specific quantization, and an active performance embargo.">
+<meta name="description" content="NaviMed-UMB measures performance on one workstation. It does not evaluate clinical accuracy or support patient care. Performance results remain under embargo.">
 <link rel="canonical" href="https://kicrazom.github.io/navimed-umb/limitations.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="NaviMed-UMB">
 <meta property="og:title" content="Limitations · NaviMed-UMB">
-<meta property="og:description" content="What NaviMed-UMB does not claim: no clinical use, no clinical-accuracy measurement, single-workstation scope, backend-specific quantization, and an active performance embargo.">
+<meta property="og:description" content="NaviMed-UMB measures performance on one workstation. It does not evaluate clinical accuracy or support patient care. Performance results remain under embargo.">
 <meta property="og:url" content="https://kicrazom.github.io/navimed-umb/limitations.html">
 <meta name="twitter:card" content="summary">
 <link rel="stylesheet" href="assets/style.css">
@@ -21,7 +21,7 @@
 <aside class="sidebar">
   <div>
     <a class="brand" href="index.html">NaviMed<span>-UMB</span></a>
-    <p class="tagline">Local clinical-AI inference on consumer AMD GPUs.</p>
+    <p class="tagline">Running clinical language models locally on consumer AMD GPUs.</p>
   </div>
 
   <nav class="side-nav" aria-label="Primary">
@@ -44,7 +44,7 @@
     <div class="links">
       <a href="https://doi.org/10.5281/zenodo.19851346">Zenodo DOI</a>
       <a href="https://github.com/kicrazom/navimed-umb">GitHub repository</a>
-      <a href="https://huggingface.co/mozarcik">HuggingFace · mozarcik</a>
+      <a href="https://huggingface.co/mozarcik">Hugging Face · mozarcik</a>
     </div>
   </div>
 </aside>
@@ -53,35 +53,35 @@
 <div class="wrap">
 
   <h1>Limitations</h1>
-  <p class="lead">What this project does not claim. Read this before citing or deploying anything here.</p>
+  <p class="lead">Read these limits before citing the benchmark or deploying a model on your own hardware.</p>
 
   <div class="callout warning">
     <p><strong>Not for clinical use.</strong> NaviMed-UMB is a research and engineering platform. It is not validated for diagnosis, treatment, triage, or any patient-care decision. Nothing here is a medical device.</p>
   </div>
 
-  <h2>No clinical-accuracy measurement</h2>
-  <p>Layer 1 measures the inference vehicle. It does not measure what the model says. There is no scoring of factual accuracy, reasoning, or clinical correctness on this site. Those belong to the Layer 3 arena and to separate validation studies.</p>
+  <h2>What the benchmark measures</h2>
+  <p>Layer 1 tests the hardware and software that run the model. This site does not score the factual accuracy, reasoning or clinical correctness of responses. Those assessments belong to the Layer 3 arena and separate validation studies.</p>
 
-  <h2>Benchmark is not model quality</h2>
-  <p>Throughput, latency, thermal, and power are properties of the hardware and the serving stack. A fast model is not a good model. The benchmark cannot tell a careful answer from a confident wrong one.</p>
+  <h2>Why speed cannot establish quality</h2>
+  <p>Throughput (tokens generated per second), latency (time per request), temperature and power describe how the system performs. Tokens are units of text. These measurements cannot distinguish a careful answer from a confidently wrong one.</p>
 
   <h2>The calibration corpus is not patient data</h2>
-  <p>The Polish SmPC corpus is public drug-information text published by the European Medicines Agency. It contains no patient health information. It is a quantization calibration set, not a clinical dataset.</p>
+  <p>The Polish corpus contains public drug information from Summaries of Product Characteristics (SmPC) published by the European Medicines Agency. It contains no patient health information. The text serves to calibrate quantization, a way to reduce the precision of model weights. It is not a clinical dataset.</p>
 
-  <h2>Local inference depends on deployment hygiene</h2>
-  <p>"No patient data leaves the building" holds for on-premise inference with no external telemetry or API calls. It is a property of how you deploy, not a guarantee the software grants on its own. Model downloads, framework telemetry, logging, crash reports, and system updates are the operator's responsibility to control.</p>
+  <h2>When patient data stays on site</h2>
+  <p>"No patient data leaves the building" applies only when models run locally without external telemetry or API calls. The software alone cannot guarantee this. Operators must control model downloads, automatic reporting by software frameworks, logs, crash reports and system updates.</p>
 
   <h2>Performance numbers are embargoed</h2>
   <p>Per-N throughput, latency distributions, energy per token, and cross-model comparisons are held back until peer-reviewed publication. The public figures are the engineering envelope only. See <a href="results.html">Results</a>.</p>
 
-  <h2>Single-workstation external validity</h2>
-  <p>Every figure comes from one machine: two AMD Radeon AI PRO R9700 cards under one pinned stack. Results may not transfer to other GPUs, driver versions, or vLLM builds. This is a depth-over-breadth study, not a survey.</p>
+  <h2>Results from a single workstation</h2>
+  <p>All benchmark measurements come from one workstation with two AMD Radeon AI PRO R9700 cards and fixed software versions. The study examines this setup in depth. Results may not transfer to other GPUs, driver versions or vLLM builds.</p>
 
-  <h2>Quantization is backend-specific</h2>
-  <p>The AWQ behaviour reported here is specific to gfx1201 (RDNA 4), ROCm 7.2.0, and vLLM 0.19.0. Kernel maturity on this stack is still moving. The same checkpoints may behave differently on NVIDIA or on newer ROCm.</p>
+  <h2>Quantization depends on the software and hardware</h2>
+  <p>AWQ uses model activations to guide weight quantization. The behaviour reported here applies to gfx1201 (RDNA 4), ROCm 7.2.0 and vLLM 0.19.0. The GPU routines for this setup are still evolving. The same saved models may behave differently on NVIDIA hardware or newer ROCm versions.</p>
 
   <h2>"First public" is a best-effort claim</h2>
-  <p>The model cards say "to the author's knowledge, first public" for each AWQ variant. This is based on a public HuggingFace search at release date. It is not a registry-level claim and is not provable in the strict sense.</p>
+  <p>Each AWQ model card qualifies its claim with "to the author's knowledge, first public". The author searched public Hugging Face listings at the time of release. This was not an exhaustive registry check and cannot prove priority.</p>
 
 </div>
 

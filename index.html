@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Overview · NaviMed-UMB</title>
-<meta name="description" content="A benchmark suite, Polish clinical-LLM AWQ releases, and a documented method for running open-weight models on a consumer dual AMD Radeon AI PRO R9700 workstation.">
+<meta name="description" content="NaviMed-UMB tests open-weight language models on a workstation with two AMD Radeon AI PRO R9700 cards. It provides Polish clinical AWQ releases and a reproducible method.">
 <link rel="canonical" href="https://kicrazom.github.io/navimed-umb/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="NaviMed-UMB">
 <meta property="og:title" content="Overview · NaviMed-UMB">
-<meta property="og:description" content="A benchmark suite, Polish clinical-LLM AWQ releases, and a documented method for running open-weight models on a consumer dual AMD Radeon AI PRO R9700 workstation.">
+<meta property="og:description" content="NaviMed-UMB tests open-weight language models on a workstation with two AMD Radeon AI PRO R9700 cards. It provides Polish clinical AWQ releases and a reproducible method.">
 <meta property="og:url" content="https://kicrazom.github.io/navimed-umb/">
 <meta name="twitter:card" content="summary">
 <link rel="stylesheet" href="assets/style.css">
@@ -21,7 +21,7 @@
 <aside class="sidebar">
   <div>
     <a class="brand" href="index.html">NaviMed<span>-UMB</span></a>
-    <p class="tagline">Local clinical-AI inference on consumer AMD GPUs.</p>
+    <p class="tagline">Running clinical language models locally on consumer AMD GPUs.</p>
   </div>
 
   <nav class="side-nav" aria-label="Primary">
@@ -44,7 +44,7 @@
     <div class="links">
       <a href="https://doi.org/10.5281/zenodo.19851346">Zenodo DOI</a>
       <a href="https://github.com/kicrazom/navimed-umb">GitHub repository</a>
-      <a href="https://huggingface.co/mozarcik">HuggingFace · mozarcik</a>
+      <a href="https://huggingface.co/mozarcik">Hugging Face · mozarcik</a>
     </div>
   </div>
 </aside>
@@ -52,57 +52,57 @@
 <main id="main">
 <div class="wrap">
 
-  <h1>Clinical LLMs on hardware you own</h1>
-  <p class="lead">NaviMed-UMB runs open-weight language models on a consumer dual AMD Radeon AI PRO R9700 workstation. It ships a benchmark suite, public model cards, and a documented method. Inference runs on-premise. No patient data leaves the building.</p>
-  <p class="muted">That privacy claim holds for on-premise inference with no external telemetry or API calls. Deployment hygiene is the operator's job. See <a href="limitations.html">Limitations</a>.</p>
+  <h1>Running clinical language models locally</h1>
+  <p class="lead">NaviMed-UMB tests open-weight language models on a consumer workstation with two AMD Radeon AI PRO R9700 graphics cards. The project provides benchmark tests, public model cards and a documented method. Inference means running a model to generate a response. With local inference and the safeguards below, patient data stays on site.</p>
+  <p class="muted">This privacy claim applies only when inference runs on site without external telemetry or API calls. The operator is responsible for controlling these connections. See <a href="limitations.html">Limitations</a>.</p>
 
   <div class="badges">
     <a class="badge" href="https://doi.org/10.5281/zenodo.19851346">Zenodo concept DOI</a>
     <a class="badge" href="https://github.com/kicrazom/navimed-umb">GitHub repository</a>
-    <a class="badge" href="https://huggingface.co/mozarcik">HuggingFace · mozarcik</a>
+    <a class="badge" href="https://huggingface.co/mozarcik">Hugging Face · mozarcik</a>
     <a class="badge" href="https://creativecommons.org/licenses/by/4.0/">Docs: CC BY 4.0</a>
   </div>
 
   <div class="callout warning">
-    <p><strong>Clinical safety boundary.</strong> NaviMed-UMB is a research and engineering platform for local inference and benchmarking. It is not validated for diagnosis, treatment, triage, or any patient-care decision. Model quality and clinical accuracy are out of scope here. They are evaluated separately in Layer 3. See <a href="limitations.html">Limitations</a>.</p>
+    <p><strong>Clinical safety boundary.</strong> NaviMed-UMB is a research and engineering platform for local inference and benchmarking. It is not validated for diagnosis, treatment, triage, or any patient-care decision. Model quality and clinical accuracy are out of scope here. Layer 3 is intended for separate evaluation. See <a href="limitations.html">Limitations</a>.</p>
   </div>
 
   <h2 id="why">Why this exists</h2>
-  <p>Clinical text cannot be sent to a third-party API. In most European healthcare settings that is a data-protection problem before it is an engineering one. The usual answer — run the model where the data lives — is assumed to require datacentre hardware. NaviMed-UMB tests that assumption on two consumer AMD GPUs in a single workstation, with open-weight models that work in Polish.</p>
-  <p>The narrow question is whether a hospital department can own and operate its own LLM inference reproducibly, and what that hardware envelope actually looks like. NaviMed-UMB should be understood as exploratory research infrastructure. Its purpose is to investigate whether local, reproducible, sovereign LLM workflows can support future scientific work on medical-language processing, retrieval, benchmarking, and domain-specific evaluation.</p>
-  <p class="muted">It is built and run by a single clinician-researcher at the Medical University of Białystok. What you can do here: pull the released checkpoints (<a href="models.html">Models</a>), rebuild the stack (<a href="reproduce.html">Reproduce</a>), or cite the archived record (<a href="cite.html">Cite</a>).</p>
+  <p>Clinical text must stay on site for this project. Sending it to a third-party API raises data protection concerns in most European healthcare settings. Running models locally is often assumed to require data centre hardware. NaviMed-UMB tests that assumption with Polish-capable open-weight models on two consumer AMD GPUs in a single workstation.</p>
+  <p>Can a hospital department run a large language model (LLM) reproducibly on its own equipment? The hardware envelope describes which models fit in memory and how many requests they can handle at once. This exploratory research platform investigates whether locally controlled workflows can support future studies of medical text processing, retrieval, benchmarking and domain-specific evaluation.</p>
+  <p class="muted">A single clinician-researcher at the Medical University of Białystok built and runs the platform. You can download the released models (<a href="models.html">Models</a>), recreate the setup (<a href="reproduce.html">Reproduce</a>) or cite the archived record (<a href="cite.html">Cite</a>).</p>
 
-  <p>The platform is Layer 1 of a three-layer design for on-premise medical AI. It is the layer that runs today.</p>
+  <p>The workstation is Layer 1 of a three-layer design for medical AI that runs on site.</p>
 
   <div class="callout">
-    <p><strong>If you read one thing.</strong></p>
+    <p><strong>Project status</strong></p>
     <ul>
-      <li>Layer 1 is implemented and released (v0.5.1).</li>
+      <li>Layer 1 was already available in v0.5.1.</li>
       <li>Layers 2 and 3 are scoped.</li>
-      <li>Public: ten model cards, one calibration dataset, the method, and the reproducibility stack.</li>
+      <li>The public materials include ten model cards, one calibration dataset, the method and the software configuration.</li>
       <li>Performance numbers are embargoed until publication.</li>
       <li>No clinical-accuracy claim is made here.</li>
     </ul>
   </div>
 
-  <h2>How it fits together</h2>
+  <h2>From calibration text to local tests</h2>
   <div class="flow">
-    <div class="flow-step">Clinical SmPC corpus (EMA, no PHI)</div>
-    <div class="flow-step">AWQ W4A16 calibration</div>
-    <div class="flow-step">Quantized model cards (HuggingFace)</div>
-    <div class="flow-step">Local serving: vLLM, ROCm, R9700</div>
-    <div class="flow-step">Benchmark harness</div>
-    <div class="flow-step">Engineering envelope (public)</div>
+    <div class="flow-step">Drug information from EMA (SmPC). No protected health information (PHI).</div>
+    <div class="flow-step">AWQ W4A16 calibration uses model activations to reduce weight precision</div>
+    <div class="flow-step">Model cards for quantized models (Hugging Face)</div>
+    <div class="flow-step">Local inference with vLLM, ROCm and R9700</div>
+    <div class="flow-step">Benchmark scripts</div>
+    <div class="flow-step">Hardware limits (public)</div>
     <div class="flow-step scoped">Layer 2 retrieval and Layer 3 arena (scoped)</div>
   </div>
 
   <h2>Hardware</h2>
-  <p>AMD Ryzen 9 9950X3D. 2× GIGABYTE Radeon AI PRO R9700 32 GB (gfx1201, RDNA 4) at a symmetric PCIe x8/x8. 96 GB DDR5-6000. Kubuntu 24.04, kernel 7.0, ROCm 7.2.0, vLLM 0.19.0. Full bill of materials, PCIe topology, power infrastructure and the CPU cooling study are on the <a href="hardware.html">Hardware</a> page.</p>
+  <p>The workstation uses an AMD Ryzen 9 9950X3D and 2× GIGABYTE Radeon AI PRO R9700 32 GB (gfx1201, RDNA 4). Each card has the same connection width to the processor (PCIe x8/x8). The system has 96 GB DDR5-6000 memory and runs Kubuntu 24.04, kernel 7.0, ROCm 7.2.0 and vLLM 0.19.0. See <a href="hardware.html">Hardware</a> for the full parts list, PCIe connections, power supply and CPU cooling study.</p>
 
-  <h2>Releases (v0.5.1)</h2>
+  <h2>Public releases (including v0.5.1)</h2>
   <ul>
-    <li><strong>Ten HuggingFace model cards.</strong> The Llama-PLLuM-70B family in eight AWQ variants for two-card deployment, plus two variants that fit on a single R9700. To the author's knowledge, the first public AWQ W4A16 quantization of each. See <a href="models.html">Models</a>.</li>
-    <li><strong>One calibration dataset.</strong> A reusable Polish clinical SmPC corpus. 418 fragments of EMA-published text. No PHI.</li>
+    <li><strong>Ten Hugging Face model cards.</strong> The Llama-PLLuM-70B family has eight AWQ variants for two cards. Two additional variants each fit on a single R9700. To the author's knowledge, these are the first public AWQ W4A16 quantizations of each variant. See <a href="models.html">Models</a>.</li>
+    <li><strong>One calibration dataset.</strong> The reusable Polish clinical SmPC corpus contains 418 passages published by EMA. It contains no PHI.</li>
     <li><strong>One Zenodo deposit.</strong> Concept DOI <a href="https://doi.org/10.5281/zenodo.19851346">10.5281/zenodo.19851346</a>, current version v0.5.2 (<a href="https://doi.org/10.5281/zenodo.24206670">10.5281/zenodo.24206670</a>).</li>
   </ul>
 
@@ -111,20 +111,20 @@
   <div class="cards">
     <div class="card">
       <h3>L1 · Workstation</h3>
-      <p>The hardware envelope, the benchmark platform, and the AWQ releases. Released as v0.5.1.</p>
+      <p>The workstation, benchmark software and AWQ releases were already public in v0.5.1.</p>
     </div>
     <div class="card">
       <h3>L2 · Retrieval</h3>
-      <p>A clinical retrieval layer over the Polish SmPC corpus. Hybrid retrieval, not a single vector store. In scoping.</p>
+      <p>The proposed system combines retrieval methods to search the Polish SmPC corpus. Its scope is still being defined.</p>
     </div>
     <div class="card">
       <h3>L3 · Arena</h3>
-      <p>A model-quality evaluation method, kept separate from the throughput work. In scoping.</p>
+      <p>The proposed method would evaluate model quality separately from generation speed. Its scope is still being defined.</p>
     </div>
   </div>
 
   <h2>Scope</h2>
-  <p>The benchmark measures throughput, latency, thermal envelope, and power under concurrent load. It does not measure model quality, reasoning, or clinical accuracy. A confidently wrong model runs as fast as a correct one. The benchmark cannot tell them apart. Quality belongs to the L3 Arena and to clinical validation. Not here.</p>
+  <p>The benchmark measures throughput (tokens generated per second), latency (time per request), temperature and power under concurrent load. Tokens are units of text. These measurements cannot distinguish a correct answer from a confidently wrong one. They do not assess model quality, reasoning or clinical accuracy. Those assessments belong to the L3 Arena and separate clinical validation.</p>
 
   <h2>Public now vs held back</h2>
   <div class="table-scroll">

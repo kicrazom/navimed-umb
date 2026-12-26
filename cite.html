@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cite · NaviMed-UMB</title>
-<meta name="description" content="How to cite NaviMed-UMB: Zenodo concept and version DOIs, CITATION.cff metadata, BibTeX, and the project's generative-AI usage disclosure.">
+<meta name="description" content="How to cite NaviMed-UMB using Zenodo DOIs, CITATION.cff or BibTeX. Includes licenses and the disclosure of generative-AI assistance.">
 <link rel="canonical" href="https://kicrazom.github.io/navimed-umb/cite.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="NaviMed-UMB">
 <meta property="og:title" content="Cite · NaviMed-UMB">
-<meta property="og:description" content="How to cite NaviMed-UMB: Zenodo concept and version DOIs, CITATION.cff metadata, BibTeX, and the project's generative-AI usage disclosure.">
+<meta property="og:description" content="How to cite NaviMed-UMB using Zenodo DOIs, CITATION.cff or BibTeX. Includes licenses and the disclosure of generative-AI assistance.">
 <meta property="og:url" content="https://kicrazom.github.io/navimed-umb/cite.html">
 <meta name="twitter:card" content="summary">
 <link rel="stylesheet" href="assets/style.css">
@@ -21,7 +21,7 @@
 <aside class="sidebar">
   <div>
     <a class="brand" href="index.html">NaviMed<span>-UMB</span></a>
-    <p class="tagline">Local clinical-AI inference on consumer AMD GPUs.</p>
+    <p class="tagline">Running clinical language models locally on consumer AMD GPUs.</p>
   </div>
 
   <nav class="side-nav" aria-label="Primary">
@@ -44,7 +44,7 @@
     <div class="links">
       <a href="https://doi.org/10.5281/zenodo.19851346">Zenodo DOI</a>
       <a href="https://github.com/kicrazom/navimed-umb">GitHub repository</a>
-      <a href="https://huggingface.co/mozarcik">HuggingFace · mozarcik</a>
+      <a href="https://huggingface.co/mozarcik">Hugging Face · mozarcik</a>
     </div>
   </div>
 </aside>
@@ -53,7 +53,7 @@
 <div class="wrap">
 
   <h1>Cite this work</h1>
-  <p class="lead">NaviMed-UMB is archived on Zenodo with a versioned DOI chain. It ships a <code>CITATION.cff</code> for GitHub's "Cite this repository" button.</p>
+  <p class="lead">Zenodo archives NaviMed-UMB and assigns a digital object identifier (DOI) to each release. GitHub uses <code>CITATION.cff</code> for its "Cite this repository" button.</p>
 
   <h2>DOIs</h2>
   <div class="table-scroll">
@@ -69,10 +69,10 @@
     </tbody>
   </table>
   </div>
-  <p>For most purposes, cite the <strong>concept DOI</strong>. It auto-resolves to the latest release. Cite a specific version DOI when reproducibility against an exact snapshot matters.</p>
+  <p>Use the <strong>concept DOI</strong> to cite the project as a whole. It always points to the latest release. To identify the exact files used in a study, cite the DOI for that version.</p>
 
-  <h2>Canonical citation</h2>
-  <p>From <a href="https://github.com/kicrazom/navimed-umb/blob/main/CITATION.cff"><code>CITATION.cff</code></a> (CFF 1.2.0):</p>
+  <h2>Citation example for an earlier release</h2>
+  <p>For current metadata, use <a href="https://github.com/kicrazom/navimed-umb/blob/main/CITATION.cff"><code>CITATION.cff</code></a> (CFF 1.2.0). The examples below refer to an earlier release.</p>
   <blockquote>
     <p>Minarowski, Ł. (2026). <em>NaviMed-UMB: hardware envelope studies for local AI deployment on consumer RDNA 4 GPUs</em> (Version 0.5.1) [Software]. Zenodo. <a href="https://doi.org/10.5281/zenodo.19851346">https://doi.org/10.5281/zenodo.19851346</a></p>
   </blockquote>
@@ -101,20 +101,20 @@
   <ul>
     <li><strong>Code</strong>: <a href="https://github.com/kicrazom/navimed-umb/blob/main/LICENSE-CODE">MIT</a>.</li>
     <li><strong>Documentation, methodology, lab logs, benchmark findings</strong>: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</li>
-    <li><strong>The calibration dataset</strong>: derived from third-party EMA-published regulatory documents (SmPC). It is governed by its own license, <em>not</em> the root CC-BY-4.0 / MIT.</li>
+    <li><strong>The calibration dataset</strong> derives from third-party regulatory documents published by the European Medicines Agency (EMA), including Summaries of Product Characteristics (SmPC). Its own license applies. The root CC-BY-4.0 / MIT licenses do <em>not</em> apply.</li>
   </ul>
-  <p class="muted">Released model checkpoints carry the license of their base family. <span class="pill lic-llama">llama3.1</span> for the Llama-PLLuM derivatives, <span class="pill lic-apache">apache-2.0</span> for the Mistral-Nemo-derived 12B. See <a href="models.html">Models</a>.</p>
+  <p class="muted">Released models retain the licenses of their base families. The Llama-PLLuM derivatives use <span class="pill lic-llama">llama3.1</span> and the <span class="pill lic-apache">apache-2.0</span> license applies to the Mistral-Nemo-derived 12B. See <a href="models.html">Models</a>.</p>
 
   <h2 id="ai">AI-usage disclosure</h2>
-  <p>Transparency about AI assistance is a default policy for this project. Cloud language models (Anthropic Claude, OpenAI GPT, Google Gemini) were used for documentation, code, analysis, debugging and review, and open-weight models served locally on the R9700 workstation for Polish-language proofreading. Claude Code, an agentic command-line tool, runs on the workstation itself: it edits files, runs commands and, in some sessions, launched author-approved scripts and benchmark runs, always under the author's supervision.</p>
-  <p><strong>All experimental design, hardware configuration, empirical measurements, and scientific claims are the sole responsibility of the author.</strong> No AI tool generated, estimated or interpolated a measurement: every figure is read from an instrument's raw log. The work has a single author. Consistent with COPE and ICMJE guidance, AI tools are documented as research aids, not co-authors. Which tools, for what and when: <a href="https://github.com/kicrazom/navimed-umb/blob/main/AI_USAGE_DISCLOSURE.md"><code>AI_USAGE_DISCLOSURE.md</code></a>; per-change attribution: <code>Co-Authored-By</code> trailers in the Git history.</p>
+  <p>The project documents how the author used AI assistants. Cloud language models (Anthropic Claude, OpenAI GPT, Google Gemini) assisted with documentation, code, analysis, debugging and review. Open-weight models running locally on the R9700 workstation helped proofread Polish text. Claude Code runs on the workstation and can edit files and execute commands. In some sessions it launched scripts and benchmark runs with the author's approval and under the author's supervision.</p>
+  <p><strong>All experimental design, hardware configuration, empirical measurements, and scientific claims are the sole responsibility of the author.</strong> Every measurement comes from an instrument's raw log. No AI tool generated, estimated or interpolated a measurement. The work has a single author. In line with COPE and ICMJE guidance, the project credits AI tools as research aids and excludes them from authorship. <a href="https://github.com/kicrazom/navimed-umb/blob/main/AI_USAGE_DISCLOSURE.md"><code>AI_USAGE_DISCLOSURE.md</code></a> records which tools were used, when and for what purpose. The <code>Co-Authored-By</code> trailers in the Git history record contributions to individual changes.</p>
 
   <div class="callout">
     <p><strong>Inline disclosure for citing work.</strong> "This work used generative-AI assistants (Anthropic Claude via claude.ai and the Claude Code agentic command-line tool; OpenAI GPT and Google Gemini via web apps) for documentation, code, analysis, debugging and review. Claude Code operated on the measurement workstation under the author's supervision and, in some sessions, launched author-approved scripts and benchmark runs; it did not generate any measurement. All experimental design, hardware configuration, empirical results and scientific claims are the sole responsibility of the author. Full disclosure: <code>AI_USAGE_DISCLOSURE.md</code> (DOI: 10.5281/zenodo.19851346)."</p>
   </div>
 
   <h2>Acknowledgements</h2>
-  <p>Quantization compute for the 70B family ran on an AMD Instinct MI300X through the AMD Developer Cloud, powered by DigitalOcean, provided as a promotional credit under the AMD Developer Program. The base models come from the PLLuM consortium (SpeakLeash, OPI-PIB, NASK, Wrocław University of Science and Technology) and the Polish Ministry of Digital Affairs, published via CYFRAGOVPL. The calibration corpus derives from SmPC text published by the European Medicines Agency.</p>
+  <p>The 70B family was quantized on an AMD Instinct MI300X through the AMD Developer Cloud, powered by DigitalOcean. The AMD Developer Program provided promotional credit for this work. CYFRAGOVPL published the base models from the PLLuM consortium (SpeakLeash, OPI-PIB, NASK, Wrocław University of Science and Technology) and the Polish Ministry of Digital Affairs. The calibration corpus uses SmPC text published by the European Medicines Agency.</p>
 
 </div>
 

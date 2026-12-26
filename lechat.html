@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Harness · NaviMed-UMB</title>
-<meta name="description" content="leChatonFat4Navi: an AMD (ROCm and Vulkan) fork of leChatonFat that runs a local Opencode coding agent on llama.cpp with SearXNG web search and MCP tools, on the NaviMed 2x R9700 workstation.">
+<meta name="description" content="leChatonFat4Navi adds AMD support to leChatonFat. It runs a local Opencode coding agent with llama.cpp, SearXNG search and MCP tools on the NaviMed 2x R9700 workstation.">
 <link rel="canonical" href="https://kicrazom.github.io/navimed-umb/lechat.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="NaviMed-UMB">
 <meta property="og:title" content="Harness · NaviMed-UMB">
-<meta property="og:description" content="leChatonFat4Navi: an AMD (ROCm and Vulkan) fork of leChatonFat that runs a local Opencode coding agent on llama.cpp with SearXNG web search and MCP tools, on the NaviMed 2x R9700 workstation.">
+<meta property="og:description" content="leChatonFat4Navi adds AMD support to leChatonFat. It runs a local Opencode coding agent with llama.cpp, SearXNG search and MCP tools on the NaviMed 2x R9700 workstation.">
 <meta property="og:url" content="https://kicrazom.github.io/navimed-umb/lechat.html">
 <meta name="twitter:card" content="summary">
 <link rel="stylesheet" href="assets/style.css">
@@ -21,7 +21,7 @@
 <aside class="sidebar">
   <div>
     <a class="brand" href="index.html">NaviMed<span>-UMB</span></a>
-    <p class="tagline">Local clinical-AI inference on consumer AMD GPUs.</p>
+    <p class="tagline">Running clinical language models locally on consumer AMD GPUs.</p>
   </div>
 
   <nav class="side-nav" aria-label="Primary">
@@ -44,7 +44,7 @@
     <div class="links">
       <a href="https://doi.org/10.5281/zenodo.19851346">Zenodo DOI</a>
       <a href="https://github.com/kicrazom/navimed-umb">GitHub repository</a>
-      <a href="https://huggingface.co/mozarcik">HuggingFace · mozarcik</a>
+      <a href="https://huggingface.co/mozarcik">Hugging Face · mozarcik</a>
     </div>
   </div>
 </aside>
@@ -52,30 +52,30 @@
 <main id="main">
 <div class="wrap">
 
-  <h1>Harness</h1>
-  <p class="lead">leChatonFat4Navi: a local coding agent on the same two R9700 cards that carry the NaviMed benchmarks. No external API, no cloud: model, web search and tools all run on the workstation.</p>
+  <h1>Local coding agent</h1>
+  <p class="lead">leChatonFat4Navi connects a coding agent to local models on the same two R9700 cards used for the NaviMed benchmarks. The model, web search service and tools run on the workstation without a cloud provider or external API.</p>
 
-  <p><a href="https://github.com/kicrazom/leChatonFat4Navi">github.com/kicrazom/leChatonFat4Navi</a> is a fork of <a href="https://github.com/grafiszti/leChatonFat">leChatonFat</a> by Mateusz Choiński (MIT licence). The fork adds AMD support. It is a companion tool: a practical demonstration of Navi 4 in use.</p>
+  <p><a href="https://github.com/kicrazom/leChatonFat4Navi">github.com/kicrazom/leChatonFat4Navi</a> adds AMD support to <a href="https://github.com/grafiszti/leChatonFat">leChatonFat</a> by Mateusz Choiński (MIT licence). This companion tool demonstrates a use of Navi 4 outside the benchmark.</p>
 
   <h2>What it runs</h2>
   <ul>
-    <li><strong>llama.cpp server</strong> with a GGUF model, OpenAI-compatible API on port 8001. Default model: Qwen3.6-35B-A3B-UD-Q4_K_XL.</li>
-    <li><strong>SearXNG</strong>, a self-hosted metasearch engine, for web search without a third-party API.</li>
-    <li><strong>MCP servers</strong> (Model Context Protocol, the standard way to plug tools into an agent): page fetch, SearXNG search, browser automation.</li>
-    <li>A generated <code>opencode.json</code> that connects the <strong>Opencode</strong> coding agent to all of the above.</li>
+    <li>The <strong>llama.cpp server</strong> loads a model in GGUF file format and provides an OpenAI-compatible API on port 8001. The default model is Qwen3.6-35B-A3B-UD-Q4_K_XL.</li>
+    <li><strong>SearXNG</strong> combines search results locally without a third-party API.</li>
+    <li><strong>MCP servers</strong> use the Model Context Protocol to connect tools to the agent. They fetch pages, search with SearXNG and automate the browser.</li>
+    <li>The generated <code>opencode.json</code> file connects the <strong>Opencode</strong> coding agent to these services.</li>
   </ul>
 
   <h2>What the fork changes</h2>
   <ul>
-    <li><code>GPU_BACKEND=auto|nvidia|rocm|vulkan|sglang|vllm</code> picks the engine. The first four use llama.cpp images (<code>server-cuda</code>, <code>server-rocm</code>, <code>server-vulkan</code>) with GGUF models. <code>sglang</code> runs an SGLang build for RDNA 4 and <code>vllm</code> runs <code>vllm serve</code> from a host virtualenv, both with Hugging Face safetensors.</li>
-    <li>Only the render nodes listed in <code>AMD_GPU0</code> and <code>AMD_GPU1</code> reach the container, so the integrated GPU stays out of the layer split.</li>
-    <li><code>make check_gpu</code> prints the PCI ID of every render node, to tell discrete cards from the iGPU.</li>
-    <li><code>MODELS_DIR</code> points at an existing GGUF directory; the default Hugging Face repository name is corrected.</li>
-    <li>Unsets <code>TEMP</code> (the sampling temperature) before start: with it set, <code>llama-server</code> on ROCm crashes while loading the model.</li>
+    <li><code>GPU_BACKEND=auto|nvidia|rocm|vulkan|sglang|vllm</code> selects the engine. The first four options use llama.cpp images (<code>server-cuda</code>, <code>server-rocm</code>, <code>server-vulkan</code>) with GGUF models. <code>sglang</code> runs an SGLang build for RDNA 4 and <code>vllm</code> runs <code>vllm serve</code> from a virtual environment on the host. Both use Hugging Face safetensors.</li>
+    <li>The container sees only the GPU devices listed in <code>AMD_GPU0</code> and <code>AMD_GPU1</code>. This keeps model layers off the integrated GPU.</li>
+    <li><code>make check_gpu</code> lists the PCI ID of each graphics device so you can distinguish the cards from the integrated GPU (iGPU).</li>
+    <li><code>MODELS_DIR</code> points to an existing GGUF directory. The fork also corrects the default Hugging Face repository name.</li>
+    <li>The fork unsets <code>TEMP</code> (sampling temperature) before startup. With this variable set, <code>llama-server</code> crashes while loading the model on ROCm.</li>
   </ul>
 
   <h2>Measured on 2x Radeon AI PRO R9700</h2>
-  <p>Single stream, one request at a time. Qwen3.6-35B-A3B-UD-Q4_K_XL, context 98,304 tokens, KV cache q4_0, flash attention, layer split 50/50. Prompt of 600 tokens, 256 generated tokens, prompt cache off, three runs, 2026-11-13.</p>
+  <p>The tests sent one request at a time to Qwen3.6-35B-A3B-UD-Q4_K_XL with a context of 98,304 tokens. Tokens are the units of text a model processes. The key/value (KV) cache used q4_0 to store calculations for earlier tokens. Flash attention was enabled and the cards split model layers 50/50. Each prompt contained 600 tokens and the model generated 256 tokens with prompt caching disabled. The table reports speeds in tokens per second for three runs on 2026-11-13.</p>
   <table>
     <thead><tr><th>Backend</th><th>Image size</th><th>Prompt processing</th><th>Generation</th></tr></thead>
     <tbody>
@@ -83,7 +83,7 @@
       <tr><td>Vulkan (RADV)</td><td>1.2 GB</td><td>about 1,720 tok/s</td><td>88.4 tok/s</td></tr>
     </tbody>
   </table>
-  <p>gpt-oss-20b (<code>ggml-org/gpt-oss-20b-GGUF</code>, native MXFP4, 12.1 GB), same settings, the chat template stored in the GGUF, generation forced to 256 tokens:</p>
+  <p>The gpt-oss-20b tests (<code>ggml-org/gpt-oss-20b-GGUF</code>, native MXFP4, 12.1 GB) used the same settings. They used the chat template in the GGUF file and forced generation to 256 tokens.</p>
   <table>
     <thead><tr><th>Backend</th><th>Image size</th><th>Prompt processing</th><th>Generation</th></tr></thead>
     <tbody>
@@ -92,7 +92,7 @@
     </tbody>
   </table>
   <p>In April 2026 this model did not start on these cards under vLLM 0.19 (a <code>triton_kernels</code> API mismatch, documented in <a href="https://github.com/kicrazom/navimed-umb/blob/main/docs/sessions/2026-04-26-gpt-oss-20b-routing-api-skew.md">the session log</a>). llama.cpp does not use that code path.</p>
-  <p>Qwen3.8-27B (<code>unsloth/Qwen3.8-27B-GGUF</code>, UD-Q4_K_XL, 17.7 GB), a dense model, same settings, 2026-11-14. Tool calls (one city and two parallel cities) worked on both backends:</p>
+  <p>The dense model Qwen3.8-27B (<code>unsloth/Qwen3.8-27B-GGUF</code>, UD-Q4_K_XL, 17.7 GB) ran with the same settings on 2026-11-14. Both backends handled a tool call for one city and parallel calls for two cities.</p>
   <table>
     <thead><tr><th>Backend</th><th>Image size</th><th>Prompt processing</th><th>Generation</th></tr></thead>
     <tbody>
@@ -100,11 +100,11 @@
       <tr><td>Vulkan (RADV)</td><td>1.2 GB</td><td>about 575 tok/s</td><td>26.6 tok/s</td></tr>
     </tbody>
   </table>
-  <p>On all three models ROCm reads long prompts faster. Vulkan generates faster on the two MoE models and is level on the dense one, and its image is 25 times smaller. The dense 27B generates about three times slower than the 35B MoE, which activates only 3B parameters per token. A coding agent re-reads a large context on every turn, so prompt processing usually decides.</p>
-  <p class="muted">Single machine, single model, N=3 per backend. Not a controlled benchmark in the sense of the <a href="methodology.html">Methodology</a> page: no thermal gating, no power logging, two vLLM embedding services shared the first card during the runs.</p>
+  <p>ROCm processed long prompts faster on all three models. Vulkan generated text faster on the two mixture-of-experts (MoE) models and at a similar speed on the dense model. Its image was 25 times smaller. The dense 27B generated text about three times more slowly than the 35B MoE. The latter uses only a subset of its weights (3B parameters) for each token. A coding agent rereads a large context on every turn, so prompt processing speed usually matters most.</p>
+  <p class="muted">Each check used a single machine and a single model, with N=3 per backend. These runs did not follow the controlled <a href="methodology.html">Methodology</a> protocol. There were no temperature checks before starting runs and no power logging. Two vLLM embedding services shared the first card during testing.</p>
 
   <h2>Three engines, one Polish agent model</h2>
-  <p>Bielik-11B-v3.1-Instruct (SpeakLeash), BF16 weights (22 GB) on both cards. Same prompt and generation length as above, three runs. Tool calling was tested through the OpenAI-compatible API: one call, and two parallel calls in a single answer. All four rows passed both tests.</p>
+  <p>Bielik-11B-v3.1-Instruct (SpeakLeash) ran with BF16 floating-point weights (22 GB) across both cards. The three runs used the same prompt and generation length as above. The OpenAI-compatible API handled one tool call and two parallel calls in a single answer. All four configurations passed both tests. The table distinguishes splitting whole layers from tensor parallelism (TP), which divides work within each layer.</p>
   <table>
     <thead><tr><th>Engine</th><th>Split</th><th>Prompt (600 tokens)</th><th>Generation</th></tr></thead>
     <tbody>
@@ -114,8 +114,8 @@
       <tr><td>vLLM 0.19</td><td>tensor (TP=2)</td><td>77 ms, warm cache</td><td>22.4 tok/s</td></tr>
     </tbody>
   </table>
-  <p>llama.cpp splits the model by layers, so each token passes through one card and then the other. SGLang and vLLM split every layer across both cards, which is why SGLang generates fastest here. vLLM runs with the gfx1201 environment floor from the <a href="reproduce.html">Reproduce</a> page, which serialises kernels and slows decoding. The rows are therefore a working setup, not an engine comparison; that comparison is planned under one protocol.</p>
-  <p class="muted">Two setup notes. Tool calls need the built-in <code>hermes</code> parser on SGLang and vLLM (SpeakLeash's own parser is a plugin for vLLM 0.24 or newer). llama.cpp rejects the model's chat template because of a <code>\u200b</code> escape; the same template with the literal character in its place works.</p>
+  <p>With llama.cpp, each token passes through the layers on one card and then through those on the other. SGLang and vLLM split each layer across both cards. SGLang generated text fastest in this setup. The required gfx1201 settings on the <a href="reproduce.html">Reproduce</a> page make vLLM run GPU operations sequentially, slowing generation. These runs document working configurations. A controlled comparison of engines under a common protocol is planned.</p>
+  <p class="muted">Two setup notes. Tool calls need the built-in <code>hermes</code> parser on SGLang and vLLM (SpeakLeash's own parser is a plugin for vLLM 0.24 or newer). llama.cpp rejects the model's chat template because of a <code>\u200b</code> escape. The same template with the literal character in its place works.</p>
 
   <h2>Quick start on AMD</h2>
   <pre><code>git clone https://github.com/kicrazom/leChatonFat4Navi
